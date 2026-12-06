@@ -1,0 +1,1 @@
+{"version":3,"file":"Auth.d.ts","sourceRoot":"","sources":["../../../../../../../src/util/config/types/subconfigurations/limits/ratelimits/Auth.ts"],"names":[],"mappings":"AAAA,OAAO,EAAE,gBAAgB,EAAE,MAAM,oBAAoB,CAAC;AAEtD,qBAAa,aAAa;IACtB,KAAK,EAAE,gBAAgB,CAGrB;IACF,QAAQ,EAAE,gBAAgB,CAGxB;IACF,KAAK,EAAE,gBAAgB,CAGrB;CACL"}

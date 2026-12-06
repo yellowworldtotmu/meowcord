@@ -1,0 +1,1 @@
+{"version":3,"file":"1790950000000-BackfillSystemChannel.js","sourceRoot":"","sources":["../../../../src/database/migration/postgres/1790950000000-BackfillSystemChannel.ts"],"names":[],"mappings":";;;AAEA;IACI,IAAI,GAAG,oCAAoC,CAAC;IAErC,KAAK,CAAC,EAAE,CAAC,WAAwB;QACpC,MAAM,WAAW,CAAC,KAAK,CACnB,uPAAuP,CAC1P,CAAC;IACN,CAAC;IAEM,KAAK,CAAC,IAAI,KAAmB,CAAC;CACxC"}

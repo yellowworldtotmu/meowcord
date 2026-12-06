@@ -1,0 +1,1 @@
+{"version":3,"file":"GuildRecommendationsResponse.d.ts","sourceRoot":"","sources":["../../../src/schemas/responses/GuildRecommendationsResponse.ts"],"names":[],"mappings":"AACA,OAAO,EAAE,KAAK,EAAE,MAAM,oBAAoB,CAAC;AAE3C,MAAM,WAAW,4BAA4B;IACzC,kBAAkB,EAAE,KAAK,EAAE,CAAC;IAC5B,OAAO,EAAE,MAAM,CAAC;CACnB"}

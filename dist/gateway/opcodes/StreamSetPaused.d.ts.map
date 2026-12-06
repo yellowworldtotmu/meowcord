@@ -1,0 +1,1 @@
+{"version":3,"file":"StreamSetPaused.d.ts","sourceRoot":"","sources":["../../../src/gateway/opcodes/StreamSetPaused.ts"],"names":[],"mappings":"AACA,OAAO,EAAkB,OAAO,EAAE,SAAS,EAAE,MAAM,mBAAmB,CAAC;AAGvE,wBAAsB,iBAAiB,CAAC,IAAI,EAAE,SAAS,EAAE,EAAE,CAAC,EAAE,EAAE,OAAO,iBAOtE"}

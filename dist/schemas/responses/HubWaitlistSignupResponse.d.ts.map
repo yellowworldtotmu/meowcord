@@ -1,0 +1,1 @@
+{"version":3,"file":"HubWaitlistSignupResponse.d.ts","sourceRoot":"","sources":["../../../src/schemas/responses/HubWaitlistSignupResponse.ts"],"names":[],"mappings":"AAAA,MAAM,WAAW,yBAAyB;IACtC,KAAK,EAAE,MAAM,CAAC;IACd,YAAY,EAAE,MAAM,CAAC;IACrB,MAAM,EAAE,MAAM,CAAC;IACf,OAAO,EAAE,MAAM,CAAC;CACnB"}

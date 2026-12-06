@@ -1,0 +1,1 @@
+{"version":3,"file":"BackupCodesResponses.d.ts","sourceRoot":"","sources":["../../../src/schemas/responses/BackupCodesResponses.ts"],"names":[],"mappings":"AAAA,MAAM,WAAW,4BAA4B;IACzC,KAAK,EAAE,MAAM,CAAC;IACd,gBAAgB,EAAE,MAAM,CAAC;CAC5B;AAED,MAAM,WAAW,UAAU;IACvB,IAAI,EAAE,MAAM,CAAC;IACb,QAAQ,EAAE,OAAO,CAAC;CACrB;AAED,MAAM,MAAM,eAAe,GAAG,UAAU,EAAE,CAAC"}

@@ -1,0 +1,1 @@
+{"version":3,"file":"GuildDefaults.d.ts","sourceRoot":"","sources":["../../../../../../src/util/config/types/subconfigurations/defaults/GuildDefaults.ts"],"names":[],"mappings":"AAAA,qBAAa,aAAa;IACtB,YAAY,EAAE,MAAM,CAAU;IAC9B,oBAAoB,EAAE,MAAM,CAAO;IACnC,UAAU,EAAE,MAAM,CAAO;IACzB,2BAA2B,EAAE,MAAM,CAAK;IACxC,qBAAqB,EAAE,MAAM,CAAK;CACrC"}

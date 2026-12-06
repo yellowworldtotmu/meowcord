@@ -1,0 +1,1 @@
+{"version":3,"file":"GenericOAuthSettings.d.ts","sourceRoot":"","sources":["../../src/connections/GenericOAuthSettings.ts"],"names":[],"mappings":"AAAA,qBAAa,oBAAoB;IAC7B,OAAO,EAAE,OAAO,CAAS;IACzB,QAAQ,EAAE,MAAM,GAAG,IAAI,CAAQ;IAC/B,YAAY,EAAE,MAAM,GAAG,IAAI,CAAQ;CACtC"}

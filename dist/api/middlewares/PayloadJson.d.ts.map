@@ -1,0 +1,1 @@
+{"version":3,"file":"PayloadJson.d.ts","sourceRoot":"","sources":["../../../src/api/middlewares/PayloadJson.ts"],"names":[],"mappings":"AAAA,OAAO,EAAE,YAAY,EAAE,OAAO,EAAE,QAAQ,EAAE,MAAM,SAAS,CAAC;AAI1D,wBAAgB,gBAAgB,CAAC,GAAG,EAAE,OAAO,EAAE,IAAI,EAAE,QAAQ,EAAE,IAAI,EAAE,YAAY,QAMhF"}

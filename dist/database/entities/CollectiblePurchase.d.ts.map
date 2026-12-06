@@ -1,0 +1,1 @@
+{"version":3,"file":"CollectiblePurchase.d.ts","sourceRoot":"","sources":["../../../src/database/entities/CollectiblePurchase.ts"],"names":[],"mappings":"AACA,OAAO,EAAE,kBAAkB,EAAE,MAAM,aAAa,CAAC;AACjD,OAAO,EAAE,IAAI,EAAE,MAAM,QAAQ,CAAC;AAE9B,qBAGa,mBAAoB,SAAQ,kBAAkB;IAEvD,OAAO,EAAE,MAAM,CAAC;IAGhB,MAAM,EAAE,MAAM,CAAC;IAIf,IAAI,EAAE,IAAI,CAAC;IAGX,YAAY,EAAE,IAAI,CAAC;CACtB"}

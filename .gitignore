@@ -1,6 +1,5 @@
 **/.DS_STORE
 db/
-dist/
 node_modules
 database.db
 *.sqlite
@@ -8,7 +7,6 @@ database.db
 *.sqlite-wal
 *.db-shm
 *.db-wal
-tsconfig.tsbuildinfo
 files/
 assets/cache
 assets/cache_compressed
@@ -19,7 +17,6 @@ config.json
 assets/cacheMisses
 http-client.private.env.json
 
-build
 
 *.log
 *.log.ansi
@@ -29,7 +26,6 @@ dump/
 jwt.key*
 federation.key*
 
-# optional generated outputs from schema.js
 schemas_orig/
 schemas_nested/
 schemas_final/

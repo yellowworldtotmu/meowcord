@@ -1,0 +1,1 @@
+{"version":3,"file":"ConnectionCallbackSchema.d.ts","sourceRoot":"","sources":["../../../src/schemas/uncategorised/ConnectionCallbackSchema.ts"],"names":[],"mappings":"AAAA,MAAM,WAAW,wBAAwB;IACrC;;OAEG;IACH,IAAI,CAAC,EAAE,MAAM,CAAC;IACd;;OAEG;IACH,KAAK,EAAE,MAAM,CAAC;IACd,QAAQ,EAAE,OAAO,CAAC;IAClB,WAAW,EAAE,OAAO,CAAC;IACrB,aAAa,CAAC,EAAE,OAAO,CAAC;CAC3B"}

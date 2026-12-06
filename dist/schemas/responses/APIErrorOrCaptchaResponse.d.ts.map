@@ -1,0 +1,1 @@
+{"version":3,"file":"APIErrorOrCaptchaResponse.d.ts","sourceRoot":"","sources":["../../../src/schemas/responses/APIErrorOrCaptchaResponse.ts"],"names":[],"mappings":"AAAA,OAAO,EAAE,gBAAgB,EAAE,MAAM,oBAAoB,CAAC;AACtD,OAAO,EAAE,uBAAuB,EAAE,MAAM,2BAA2B,CAAC;AAEpE,MAAM,MAAM,yBAAyB,GAAG,uBAAuB,GAAG,gBAAgB,CAAC"}

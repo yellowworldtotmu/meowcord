@@ -1,0 +1,1 @@
+{"version":3,"file":"MessageThreadCreationSchema.d.ts","sourceRoot":"","sources":["../../../src/schemas/uncategorised/MessageThreadCreationSchema.ts"],"names":[],"mappings":"AAAA,MAAM,WAAW,2BAA2B;IACxC,qBAAqB,CAAC,EAAE,MAAM,CAAC;IAC/B,mBAAmB,CAAC,EAAE,MAAM,CAAC;IAC7B;;;OAGG;IACH,IAAI,EAAE,MAAM,CAAC;IACb;;OAEG;IACH,QAAQ,CAAC,EAAE,MAAM,CAAC;IAClB,IAAI,CAAC,EAAE,MAAM,CAAC;CACjB"}

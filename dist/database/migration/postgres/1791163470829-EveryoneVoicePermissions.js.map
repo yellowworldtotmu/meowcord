@@ -1,0 +1,1 @@
+{"version":3,"file":"1791163470829-EveryoneVoicePermissions.js","sourceRoot":"","sources":["../../../../src/database/migration/postgres/1791163470829-EveryoneVoicePermissions.ts"],"names":[],"mappings":";;;AAEA;IACI,IAAI,GAAG,uCAAuC,CAAC;IAExC,KAAK,CAAC,EAAE,CAAC,WAAwB;QACpC,MAAM,WAAW,CAAC,KAAK,CACnB,+NAA+N,CAClO,CAAC;IACN,CAAC;IAEM,KAAK,CAAC,IAAI,KAAmB,CAAC;CACxC"}

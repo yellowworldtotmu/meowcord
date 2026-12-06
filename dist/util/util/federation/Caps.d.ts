@@ -1,0 +1,30 @@
+type Raw = Record<string, unknown>;
+export declare const REMOTE_LIST_LIMITS: {
+    roles: number;
+    channels: number;
+    emojis: number;
+    stickers: number;
+    members: number;
+    voice_states: number;
+    features: number;
+    activities: number;
+    embeds: number;
+    attachments: number;
+    mentions: number;
+    mention_roles: number;
+};
+export declare function capRemoteDeep(value: unknown, depth?: number): unknown;
+export declare function capRemoteUser(user: Raw): Raw;
+export declare function capRemoteMember(member: Raw): Raw;
+export declare function capRemoteRole(role: Raw): Raw;
+export declare function capRemoteChannel(channel: Raw): Raw;
+export declare function capRemoteEmoji(emoji: Raw): Raw;
+export declare function capRemoteSticker(sticker: Raw): Raw;
+export declare function capRemoteActivity(activity: Raw): Raw;
+export declare function capRemoteEmbed(embed: Raw): Raw;
+export declare function capRemoteMessage(message: Raw, maxContent: number): Raw;
+export declare function capRemoteGuild(guild: Raw): Raw;
+export declare function capRemoteInvite(invite: Raw): Raw;
+export declare function capRemoteEvent(event: string, data: Raw, maxContent: number): Raw;
+export {};
+//# sourceMappingURL=Caps.d.ts.map

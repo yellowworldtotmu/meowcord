@@ -1,0 +1,1 @@
+{"version":3,"file":"LocationMetadataResponse.d.ts","sourceRoot":"","sources":["../../../src/schemas/responses/LocationMetadataResponse.ts"],"names":[],"mappings":"AAAA,MAAM,WAAW,wBAAwB;IACrC,gBAAgB,EAAE,OAAO,CAAC;IAC1B,YAAY,EAAE,MAAM,CAAC;IACrB,wBAAwB,EAAE;QAAE,QAAQ,EAAE,OAAO,CAAC;QAAC,WAAW,EAAE,OAAO,CAAA;KAAE,CAAC;CACzE"}

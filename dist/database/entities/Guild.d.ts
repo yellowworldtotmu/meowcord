@@ -1,0 +1,138 @@
+import { EntityManager } from "typeorm";
+import { DiscoverableGuild, GuildDiscoveryMetadata, GuildHomeSettings, GuildMemberVerification, GuildOnboarding, GuildProfileSettings, GuildProfileResponse, GuildTheme, GuildWelcomeScreen, IntegrationGuild } from "@spacebar/schemas";
+import { Ban } from "./Ban";
+import { BaseClass } from "./BaseClass";
+import { Channel } from "./Channel";
+import { Emoji } from "./Emoji";
+import { Invite } from "./Invite";
+import { Member } from "./Member";
+import { Role } from "./Role";
+import { Sticker } from "./Sticker";
+import { Template } from "./Template";
+import { User } from "./User";
+import { VoiceState } from "./VoiceState";
+import { Webhook } from "./Webhook";
+import { Categories } from "./Categories";
+import { InviteGuild } from "@spacebar/schemas/api/guilds/Invite";
+export interface GuildIncidentsData {
+    invites_disabled_until: string | null;
+    dms_disabled_until: string | null;
+    dm_spam_detected_at: string | null;
+    raid_detected_at: string | null;
+    lockdown_duration_hours?: number | null;
+}
+export declare const GuildPowerupFeatures: string[];
+export declare const GuildBoostFeatures: string[];
+export declare const GuildBoostCount = 33;
+export declare const PublicGuildRelations: string[];
+export declare class Guild extends BaseClass {
+    afk_channel_id?: string | null;
+    afk_channel?: Channel;
+    afk_timeout?: number;
+    bans: Ban[];
+    banner?: string;
+    default_message_notifications?: number;
+    description?: string;
+    discovery_splash?: string;
+    explicit_content_filter?: number;
+    safety_alerts_channel_id?: string | null;
+    features: string[];
+    primary_category_id?: number;
+    icon?: string;
+    large?: boolean;
+    max_members?: number;
+    max_presences?: number;
+    max_video_channel_users?: number;
+    member_count?: number;
+    presence_count?: number;
+    members: Member[];
+    roles: Role[];
+    channels: Channel[];
+    template_id?: string;
+    template: Template;
+    emojis: Emoji[];
+    stickers: Sticker[];
+    invites: Invite[];
+    voice_states: VoiceState[];
+    webhooks: Webhook[];
+    mfa_level?: number;
+    name: string;
+    owner_id?: string;
+    owner?: User;
+    preferred_locale?: string;
+    premium_subscription_count?: number;
+    premium_tier?: number;
+    public_updates_channel_id: string | null;
+    public_updates_channel?: Channel;
+    rules_channel_id?: string | null;
+    rules_channel?: string;
+    region?: string;
+    splash?: string;
+    system_channel_id?: string | null;
+    system_channel?: Channel;
+    system_channel_flags?: number;
+    unavailable: boolean;
+    verification_level?: number;
+    /**
+     * DEPRECATED: Look at the new Guild onboarding screens.
+     */
+    welcome_screen: GuildWelcomeScreen;
+    widget_channel_id?: string | null;
+    widget_channel?: Channel;
+    widget_enabled: boolean;
+    nsfw_level?: number;
+    nsfw: boolean;
+    parent?: string;
+    permissions?: number;
+    premium_progress_bar_enabled: boolean;
+    channel_ordering: string[];
+    channels_version: string;
+    discovery_weight: number;
+    discovery_excluded: boolean;
+    global_discovery: boolean;
+    global_discovery_hidden: boolean;
+    global_discovery_verified: boolean;
+    federated_instance?: string | null;
+    vanity_url_code?: string | null;
+    profile?: GuildProfileSettings | null;
+    home_settings?: GuildHomeSettings | null;
+    onboarding?: GuildOnboarding | null;
+    member_verification?: GuildMemberVerification | null;
+    discovery_metadata?: GuildDiscoveryMetadata | null;
+    incidents_data?: GuildIncidentsData | null;
+    theme?: GuildTheme | null;
+    premium_features?: {
+        features: string[];
+        additional_emoji_slots: number;
+        additional_sticker_slots: number;
+        additional_sound_slots: number;
+    };
+    applyBoostPerks(): void;
+    static countOnlineMembersIn(guild_ids: string[]): Promise<Map<string, number>>;
+    static countOnlineMembers(guild_id: string): Promise<number>;
+    toDiscoverableGuild(includeUndiscoverable?: boolean, context?: {
+        categories: Map<number, Categories>;
+        online: Map<string, number>;
+    }): Promise<DiscoverableGuild | null>;
+    toIntegrationGuild(): IntegrationGuild;
+    static createGuild(body: {
+        name?: string;
+        icon?: string | null;
+        owner_id?: string;
+        roles?: Partial<Role>[];
+        channels?: Partial<Channel>[];
+        system_channel_id?: string | null;
+        source_guild_id: string | null;
+    }): Promise<Guild>;
+    /** Insert a channel into the guild ordering by parent channel id or position */
+    static insertChannelInOrder(guild_id: string, channel_id: string, position: number, guild?: Guild, manager?: EntityManager): Promise<number>;
+    static insertChannelInOrder(guild_id: string, channel_id: string, parent_id: string, guild?: Guild, manager?: EntityManager): Promise<number>;
+    static insertChannelInOrder(guild_id: string, channel_id: string, insertPoint: string | number, guild?: Guild, manager?: EntityManager): Promise<number>;
+    static emitUpdate(guild_id: string): Promise<void>;
+    toJSON(): Guild;
+    toInviteGuild(): InviteGuild;
+    static countPresences(guild_id: string): Promise<number>;
+    withPresenceCount(): Promise<this>;
+    toGuildProfile(): GuildProfileResponse;
+}
+//# sourceMappingURL=Guild.d.ts.map

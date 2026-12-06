@@ -1,0 +1,1 @@
+{"version":3,"file":"StreamCreateSchema.d.ts","sourceRoot":"","sources":["../../../src/schemas/gateway/StreamCreateSchema.ts"],"names":[],"mappings":"AAAA,MAAM,WAAW,kBAAkB;IAC/B,IAAI,EAAE,OAAO,GAAG,MAAM,CAAC;IACvB,UAAU,EAAE,MAAM,CAAC;IACnB,QAAQ,CAAC,EAAE,MAAM,CAAC;IAClB,gBAAgB,CAAC,EAAE,MAAM,CAAC;CAC7B;AAED,eAAO,MAAM,kBAAkB;IAC3B,IAAI;IACJ,UAAU;IACV,SAAS;IACT,iBAAiB;CACpB,CAAC"}

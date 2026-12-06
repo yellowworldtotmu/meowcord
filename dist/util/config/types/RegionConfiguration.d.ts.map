@@ -1,0 +1,1 @@
+{"version":3,"file":"RegionConfiguration.d.ts","sourceRoot":"","sources":["../../../../src/util/config/types/RegionConfiguration.ts"],"names":[],"mappings":"AAAA,OAAO,EAAE,iBAAiB,EAAE,MAAM,mBAAmB,CAAC;AAEtD,qBAAa,mBAAmB;IAC5B,OAAO,EAAE,MAAM,CAAc;IAC7B,mBAAmB,EAAE,OAAO,CAAQ;IACpC,SAAS,EAAE,iBAAiB,EAAE,CAU5B;CACL"}

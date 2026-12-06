@@ -1,0 +1,1 @@
+{"version":3,"file":"RequestChannelInfo.d.ts","sourceRoot":"","sources":["../../../src/gateway/opcodes/RequestChannelInfo.ts"],"names":[],"mappings":"AAEA,OAAO,EAAE,SAAS,EAAE,OAAO,EAAgD,MAAM,mBAAmB,CAAC;AAIrG,wBAAsB,oBAAoB,CAAC,IAAI,EAAE,SAAS,EAAE,EAAE,CAAC,EAAE,EAAE,OAAO,iBAsCzE"}

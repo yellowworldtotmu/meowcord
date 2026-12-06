@@ -1,0 +1,1 @@
+{"version":3,"file":"InstanceStatsResponse.d.ts","sourceRoot":"","sources":["../../../src/schemas/responses/InstanceStatsResponse.ts"],"names":[],"mappings":"AAAA,MAAM,WAAW,qBAAqB;IAClC,MAAM,EAAE;QACJ,IAAI,EAAE,MAAM,CAAC;QACb,KAAK,EAAE,MAAM,CAAC;QACd,OAAO,EAAE,MAAM,CAAC;QAChB,OAAO,EAAE,MAAM,CAAC;KACnB,CAAC;CACL"}

@@ -1,0 +1,30 @@
+"use strict";
+Object.defineProperty(exports, "__esModule", { value: true });
+const middlewares_1 = require("@spacebar/api/middlewares");
+const express_1 = require("express");
+const util_1 = require("@spacebar/util");
+const router = (0, express_1.Router)({ mergeParams: true });
+router.get("/", (0, middlewares_1.route)({}), async (req, res) => {
+    const { connection_name } = req.params;
+    const connection = util_1.ConnectionStore.connections.get(connection_name);
+    if (!connection)
+        throw (0, util_1.FieldErrors)({
+            provider_id: {
+                code: "BASE_TYPE_CHOICES",
+                message: req.t("common:field.BASE_TYPE_CHOICES", {
+                    types: Array.from(util_1.ConnectionStore.connections.keys()).join(", "),
+                }),
+            },
+        });
+    if (!connection.settings.enabled)
+        throw (0, util_1.FieldErrors)({
+            provider_id: {
+                message: "This connection has been disabled server-side.",
+            },
+        });
+    res.json({
+        url: connection.getAuthorizationUrl(req.user_id),
+    });
+});
+exports.default = router;
+//# sourceMappingURL=authorize.js.map

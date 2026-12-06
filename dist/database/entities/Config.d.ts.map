@@ -1,0 +1,1 @@
+{"version":3,"file":"Config.d.ts","sourceRoot":"","sources":["../../../src/database/entities/Config.ts"],"names":[],"mappings":"AACA,OAAO,EAAE,kBAAkB,EAAE,MAAM,aAAa,CAAC;AAEjD,qBAGa,YAAa,SAAQ,kBAAkB;IAEhD,GAAG,EAAE,MAAM,CAAC;IAGZ,KAAK,EAAE,MAAM,GAAG,OAAO,GAAG,IAAI,GAAG,MAAM,GAAG,SAAS,GAAG,MAAM,EAAE,CAAC;CAClE"}

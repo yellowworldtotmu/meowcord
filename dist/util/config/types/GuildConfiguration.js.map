@@ -1,0 +1,1 @@
+{"version":3,"file":"GuildConfiguration.js","sourceRoot":"","sources":["../../../../src/util/config/types/GuildConfiguration.ts"],"names":[],"mappings":";;;AAAA,2DAAyG;AAEzG;IACI,SAAS,GAA2B,IAAI,0CAAsB,EAAE,CAAC;IACjE,QAAQ,GAA0B,IAAI,yCAAqB,EAAE,CAAC;IAC9D,eAAe,GAAa,EAAE,CAAC;IAC/B,sBAAsB,GAAY,KAAK,CAAC;IACxC,MAAM,GAAwB,IAAI,uCAAmB,EAAE,CAAC;CAC3D"}

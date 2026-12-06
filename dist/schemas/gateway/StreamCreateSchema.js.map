@@ -1,0 +1,1 @@
+{"version":3,"file":"StreamCreateSchema.js","sourceRoot":"","sources":["../../../src/schemas/gateway/StreamCreateSchema.ts"],"names":[],"mappings":";;;AAOa,QAAA,kBAAkB,GAAG;IAC9B,IAAI,EAAE,MAAM;IACZ,UAAU,EAAE,MAAM;IAClB,SAAS,EAAE,MAAM;IACjB,iBAAiB,EAAE,MAAM;CAC5B,CAAC"}

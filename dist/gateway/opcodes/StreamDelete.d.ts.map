@@ -1,0 +1,1 @@
+{"version":3,"file":"StreamDelete.d.ts","sourceRoot":"","sources":["../../../src/gateway/opcodes/StreamDelete.ts"],"names":[],"mappings":"AACA,OAAO,EAAkB,OAAO,EAAE,SAAS,EAAE,MAAM,mBAAmB,CAAC;AAKvE,wBAAsB,cAAc,CAAC,IAAI,EAAE,SAAS,EAAE,IAAI,EAAE,OAAO,iBAgFlE"}

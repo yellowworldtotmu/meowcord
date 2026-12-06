@@ -1,0 +1,1 @@
+{"version":3,"file":"VoiceHealth.js","sourceRoot":"","sources":["../../../src/util/util/VoiceHealth.ts"],"names":[],"mappings":";;;AAyBA,IAAI,QAAQ,GAAgD,IAAI,CAAC;AAEpD,QAAA,WAAW,GAAG;IACvB,QAAQ,CAAC,EAAsC;QAC3C,QAAQ,GAAG,EAAE,CAAC;IAClB,CAAC;IACD,KAAK,CAAC,QAAQ;QACV,OAAO,QAAQ,CAAC,CAAC,CAAC,QAAQ,EAAE,CAAC,CAAC,CAAC,IAAI,CAAC;IACxC,CAAC;CACJ,CAAC"}

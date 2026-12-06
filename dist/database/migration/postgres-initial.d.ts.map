@@ -1,0 +1,1 @@
+{"version":3,"file":"postgres-initial.d.ts","sourceRoot":"","sources":["../../../src/database/migration/postgres-initial.ts"],"names":[],"mappings":"AAAA,OAAO,EAAE,kBAAkB,EAAE,WAAW,EAAE,MAAM,SAAS,CAAC;AAC1D,qBAAa,QAAS,YAAW,kBAAkB;IACjD,IAAI,SAAc;IACL,EAAE,CAAC,WAAW,EAAE,WAAW,GAAG,OAAO,CAAC,IAAI,CAAC,CAm9BvD;IAEY,IAAI,CAAC,CAAC,EAAE,WAAW,GAAG,OAAO,CAAC,IAAI,CAAC,CAE/C;CACF"}

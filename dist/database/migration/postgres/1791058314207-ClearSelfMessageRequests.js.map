@@ -1,0 +1,1 @@
+{"version":3,"file":"1791058314207-ClearSelfMessageRequests.js","sourceRoot":"","sources":["../../../../src/database/migration/postgres/1791058314207-ClearSelfMessageRequests.ts"],"names":[],"mappings":";;;AAEA;IACI,IAAI,GAAG,uCAAuC,CAAC;IAExC,KAAK,CAAC,EAAE,CAAC,WAAwB;QACpC,MAAM,WAAW,CAAC,KAAK,CACnB,4NAA4N,CAC/N,CAAC;IACN,CAAC;IAEM,KAAK,CAAC,IAAI,KAAmB,CAAC;CACxC"}

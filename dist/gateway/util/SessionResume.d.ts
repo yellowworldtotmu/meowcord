@@ -1,0 +1,20 @@
+import { Payload } from "./Constants";
+import { WebSocket } from "./WebSocket";
+export declare const RESUME_WINDOW_MS = 90000;
+export declare const REPLAY_BUFFER_SIZE = 250;
+export declare const MAX_RESUME_BUFFER = 5000;
+export declare const MAX_RESUME_BYTES: number;
+export declare const MAX_REPLAY_BYTES: number;
+export declare function notePayloadSize(payload: Payload, bytes: number): void;
+export declare const retainedDispatchBytes: (owner?: string) => number;
+export declare function releaseDispatchQueue(queue?: Payload[]): void;
+export declare const droppedThrough: (queue?: Payload[]) => number;
+export declare function boundedDispatchPush(queue: Payload[], payload: Payload, count: number, bytes: number, evict?: boolean, owner?: string): boolean;
+export declare const resumableSockets: Map<string, WebSocket>;
+export declare function releaseDispatchBuffers(socket: WebSocket): void;
+export declare function resolveSocket(socket: WebSocket): WebSocket;
+export declare function rememberDispatch(socket: WebSocket, payload: Payload): void;
+export declare const isFinalClose: (code?: number) => code is 1000 | 1001;
+export declare function holdForResume(socket: WebSocket, cleanup: () => Promise<void>, code?: number): Promise<void> | undefined;
+export declare function bufferForResume(socket: WebSocket, payload: Payload): boolean;
+//# sourceMappingURL=SessionResume.d.ts.map

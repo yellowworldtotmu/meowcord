@@ -1,0 +1,44 @@
+import { BaseClassWithoutId } from "./BaseClass";
+import { CustomStatus, FriendSourceFlags, GuildFolder, UserSettingsUpdateSchema } from "@spacebar/schemas";
+import { PreloadedUserSettings } from "discord-protos";
+import { JsonObject } from "@protobuf-ts/runtime";
+export declare class UserSettings extends BaseClassWithoutId {
+    index: string;
+    afk_timeout: number;
+    allow_accessibility_detection: boolean;
+    animate_emoji: boolean;
+    animate_stickers: number;
+    contact_sync_enabled: boolean;
+    convert_emoticons: boolean;
+    custom_status: CustomStatus | null;
+    default_guilds_restricted: boolean;
+    detect_platform_accounts: boolean;
+    developer_mode: boolean;
+    disable_games_tab: boolean;
+    enable_tts_command: boolean;
+    explicit_content_filter: number;
+    friend_discovery_flags: number;
+    friend_source_flags: FriendSourceFlags;
+    gateway_connected: boolean;
+    gif_auto_play: boolean;
+    guild_folders: GuildFolder[];
+    guild_positions: string[];
+    inline_attachment_media: boolean;
+    inline_embed_media: boolean;
+    locale: string;
+    message_display_compact: boolean;
+    native_phone_integration_enabled: boolean;
+    render_embeds: boolean;
+    render_reactions: boolean;
+    restricted_guilds: string[];
+    show_current_game: boolean;
+    status: "online" | "offline" | "dnd" | "idle" | "invisible";
+    stream_notifications_enabled: boolean;
+    theme: "dark" | "light" | "darker" | "midnight";
+    timezone_offset: number;
+    view_nsfw_guilds: boolean;
+    toLegacy(proto?: PreloadedUserSettings): never;
+    static toProtoCategories(body: UserSettingsUpdateSchema): Record<string, JsonObject>;
+    static getOrDefault(userId: string): Promise<UserSettings>;
+}
+//# sourceMappingURL=UserSettings.d.ts.map

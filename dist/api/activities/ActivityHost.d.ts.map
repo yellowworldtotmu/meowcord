@@ -1,0 +1,1 @@
+{"version":3,"file":"ActivityHost.d.ts","sourceRoot":"","sources":["../../../src/api/activities/ActivityHost.ts"],"names":[],"mappings":"AAAA,OAAO,EAAE,YAAY,EAAE,OAAO,EAAE,QAAQ,EAAE,MAAM,SAAS,CAAC;AAc1D,eAAO,MAAM,oBAAoB,kBAAmB,MAAM,SAGzD,CAAC;AAiCF,eAAO,MAAM,gBAAgB,cAIP,CAAC;AAiCvB,wBAAgB,YAAY,CAAC,GAAG,EAAE,OAAO,EAAE,GAAG,EAAE,QAAQ,EAAE,IAAI,EAAE,YAAY,QAe3E"}

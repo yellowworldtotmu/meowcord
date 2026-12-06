@@ -1,0 +1,1 @@
+{"version":3,"file":"UploadAttachmentResponseSchema.d.ts","sourceRoot":"","sources":["../../../src/schemas/responses/UploadAttachmentResponseSchema.ts"],"names":[],"mappings":"AAAA,MAAM,WAAW,8BAA8B;IAC3C,WAAW,EAAE,wBAAwB,EAAE,CAAC;CAC3C;AAED,MAAM,WAAW,wBAAwB;IACrC,EAAE,CAAC,EAAE,MAAM,CAAC;IACZ,UAAU,EAAE,MAAM,CAAC;IACnB,eAAe,EAAE,MAAM,CAAC;IACxB,qBAAqB,CAAC,EAAE,MAAM,CAAC;CAClC"}

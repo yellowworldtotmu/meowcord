@@ -1,0 +1,116 @@
+"use strict";
+Object.defineProperty(exports, "__esModule", { value: true });
+exports.guildTemplateCode = guildTemplateCode;
+exports.resolveGuildTemplate = resolveGuildTemplate;
+exports.applyTemplateSettings = applyTemplateSettings;
+const HTTPError_1 = require("lambert-server/HTTPError");
+const database_1 = require("@spacebar/database");
+const util_1 = require("@spacebar/util");
+const schemas_1 = require("@spacebar/schemas");
+// a template code, or a link to one: discord.new/<code>, discord.com/template/<code> or this instance's /template/<code>
+function guildTemplateCode(input) {
+    let value = input.trim();
+    try {
+        value = decodeURIComponent(value);
+    }
+    catch {
+        // keep it as it is
+    }
+    const link = value.match(/(?:discord\.new|(?:discord(?:app)?\.com|\/)\/?template)\/([\w-]+)/i) ?? value.match(/^(?:https?:\/\/)?discord\.new\/([\w-]+)/i);
+    return link ? link[1] : value;
+}
+// discord's templates, kept briefly so loading the preview and then creating the server is one request to discord
+const discordTemplates = new Map();
+const DISCORD_TEMPLATE_TTL = 10 * 60 * 1000;
+async function fetchDiscordTemplate(code) {
+    const cached = discordTemplates.get(code);
+    const allowRemote = util_1.Config.get().externalRequests.discordTemplates;
+    if (cached && (!allowRemote || Date.now() - cached.at < DISCORD_TEMPLATE_TTL))
+        return cached.template;
+    if (!allowRemote)
+        throw util_1.DiscordApiErrors.UNKNOWN_GUILD_TEMPLATE;
+    let response;
+    try {
+        response = await fetch(`https://discord.com/api/v9/guilds/templates/${encodeURIComponent(code)}`, {
+            headers: { Accept: "application/json" },
+            signal: AbortSignal.timeout(10000),
+            redirect: "error",
+        });
+    }
+    catch {
+        throw new HTTPError_1.HTTPError("Couldn't reach Discord to load this template. Try again in a bit.", 502);
+    }
+    if (response.status === 404)
+        throw util_1.DiscordApiErrors.UNKNOWN_GUILD_TEMPLATE;
+    if (response.status === 429)
+        throw new HTTPError_1.HTTPError("Discord is rate limiting template lookups. Try again in a minute.", 429);
+    if (!response.ok)
+        throw new HTTPError_1.HTTPError(`Discord couldn't load this template (${response.status}).`, 502);
+    const template = (await response.json());
+    const guild = template.serialized_source_guild;
+    if (!guild?.roles || !guild?.channels)
+        throw new HTTPError_1.HTTPError("Discord sent a template this instance can't read.", 502);
+    // discord numbers roles by their position, and the creator's avatar lives on discord's cdn, not this one
+    guild.roles.forEach((role) => {
+        role.position = role.id;
+    });
+    guild.channels.forEach((channel) => {
+        if (channel.type === schemas_1.ChannelType.GUILD_FORUM || channel.type === schemas_1.ChannelType.GUILD_MEDIA)
+            channel.available_tags =
+                channel.available_tags?.map((tag) => database_1.Tag.create({
+                    name: tag.name,
+                    emoji_id: tag.emoji_id,
+                    emoji_name: tag.emoji_name,
+                    moderated: tag.moderated,
+                })) ?? [];
+    });
+    if (template.creator)
+        template.creator = { ...template.creator, avatar: null };
+    template.code = code;
+    discordTemplates.set(code, { at: Date.now(), template });
+    return template;
+}
+/**
+ * Finds a template by code or link: this instance's own first, then (when allowed) discord's, so discord.new links work as they are.
+ * `discord:<code>` always asks discord, and `external:<json>` is a raw template when raws are allowed.
+ */
+async function resolveGuildTemplate(input) {
+    const { allowDiscordTemplates, allowRaws, enabled } = util_1.Config.get().templates;
+    if (!enabled)
+        throw new HTTPError_1.HTTPError("Template creation & usage is disabled on this instance.", 403);
+    if (input.startsWith("external:")) {
+        if (!allowRaws)
+            throw new HTTPError_1.HTTPError("Importing raws is disabled on this instance.", 403);
+        return input.split("external:", 2)[1];
+    }
+    const forceDiscord = input.startsWith("discord:");
+    const code = guildTemplateCode(forceDiscord ? input.slice("discord:".length) : input);
+    if (!/^[\w-]{1,64}$/.test(code))
+        throw util_1.DiscordApiErrors.UNKNOWN_GUILD_TEMPLATE;
+    if (!forceDiscord) {
+        const template = await database_1.Template.findOne({ where: { code }, relations: { creator: true } });
+        if (template)
+            return template;
+    }
+    if (!allowDiscordTemplates) {
+        if (forceDiscord)
+            throw new HTTPError_1.HTTPError("Discord templates cannot be used on this instance.", 403);
+        throw util_1.DiscordApiErrors.UNKNOWN_GUILD_TEMPLATE;
+    }
+    return fetchDiscordTemplate(code);
+}
+// the server-wide settings a template carries, which Guild.createGuild leaves at the instance defaults
+async function applyTemplateSettings(guildId, source) {
+    const settings = {};
+    const s = source;
+    for (const key of ["verification_level", "default_message_notifications", "explicit_content_filter", "afk_timeout", "system_channel_flags"])
+        if (typeof s[key] === "number")
+            settings[key] = s[key];
+    if (typeof s.preferred_locale === "string")
+        settings.preferred_locale = s.preferred_locale;
+    if (typeof s.description === "string" && s.description)
+        settings.description = s.description;
+    if (Object.keys(settings).length)
+        await database_1.Guild.update({ id: guildId }, settings);
+}
+//# sourceMappingURL=guildTemplates.js.map

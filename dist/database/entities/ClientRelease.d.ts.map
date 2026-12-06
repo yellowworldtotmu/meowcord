@@ -1,0 +1,1 @@
+{"version":3,"file":"ClientRelease.d.ts","sourceRoot":"","sources":["../../../src/database/entities/ClientRelease.ts"],"names":[],"mappings":"AACA,OAAO,EAAE,SAAS,EAAE,MAAM,aAAa,CAAC;AAExC,qBAGa,aAAc,SAAQ,SAAS;IAExC,IAAI,EAAE,MAAM,CAAC;IAGb,QAAQ,EAAE,IAAI,CAAC;IAGf,GAAG,EAAE,MAAM,CAAC;IAGZ,QAAQ,EAAE,MAAM,CAAC;IAGjB,OAAO,EAAE,OAAO,CAAC;IAGjB,KAAK,CAAC,EAAE,MAAM,CAAC;CAClB"}

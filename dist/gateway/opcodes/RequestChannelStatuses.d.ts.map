@@ -1,0 +1,1 @@
+{"version":3,"file":"RequestChannelStatuses.d.ts","sourceRoot":"","sources":["../../../src/gateway/opcodes/RequestChannelStatuses.ts"],"names":[],"mappings":"AACA,OAAO,EAAE,SAAS,EAAE,OAAO,EAAgD,MAAM,mBAAmB,CAAC;AAIrG,wBAAsB,wBAAwB,CAAC,IAAI,EAAE,SAAS,EAAE,EAAE,CAAC,EAAE,EAAE,OAAO,iBAuB7E"}

@@ -1,0 +1,1 @@
+{"version":3,"file":"TeamListResponse.d.ts","sourceRoot":"","sources":["../../../src/schemas/responses/TeamListResponse.ts"],"names":[],"mappings":"AAAA,OAAO,EAAE,SAAS,EAAE,MAAM,mBAAmB,CAAC;AAE9C,MAAM,WAAW,IAAI;IACjB,EAAE,EAAE,SAAS,CAAC;IACd,IAAI,EAAE,MAAM,CAAC;IACb,IAAI,EAAE,MAAM,GAAG,IAAI,CAAC;IACpB,aAAa,EAAE,SAAS,CAAC;CAO5B;AAED,MAAM,MAAM,gBAAgB,GAAG,IAAI,EAAE,CAAC"}

@@ -1,0 +1,1 @@
+{"version":3,"file":"GatewayLimits.d.ts","sourceRoot":"","sources":["../../../../../../src/util/config/types/subconfigurations/limits/GatewayLimits.ts"],"names":[],"mappings":"AAAA,qBAAa,aAAa;IACtB,qBAAqB,EAAE,MAAM,CAAsB;IACnD,4BAA4B,EAAE,MAAM,CAAoB;IACxD,uBAAuB,EAAE,MAAM,CAAM;CACxC"}

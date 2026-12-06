@@ -1,0 +1,1 @@
+{"version":3,"file":"EmojiCreateSchema.d.ts","sourceRoot":"","sources":["../../../src/schemas/uncategorised/EmojiCreateSchema.ts"],"names":[],"mappings":"AAAA,OAAO,EAAE,WAAW,EAAE,MAAM,oBAAoB,CAAC;AAEjD,MAAM,WAAW,iBAAiB;IAC9B;;OAEG;IACH,IAAI,CAAC,EAAE,MAAM,CAAC;IACd,KAAK,EAAE,MAAM,CAAC;IACd,cAAc,CAAC,EAAE,OAAO,GAAG,IAAI,CAAC;IAChC;;OAEG;IACH,KAAK,CAAC,EAAE,WAAW,CAAC;CACvB"}

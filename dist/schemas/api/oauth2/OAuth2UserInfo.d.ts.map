@@ -1,0 +1,1 @@
+{"version":3,"file":"OAuth2UserInfo.d.ts","sourceRoot":"","sources":["../../../../src/schemas/api/oauth2/OAuth2UserInfo.ts"],"names":[],"mappings":"AAAA,MAAM,WAAW,sBAAsB;IACnC,GAAG,EAAE,MAAM,CAAC;IACZ,KAAK,EAAE,MAAM,GAAG,IAAI,CAAC;IACrB,cAAc,EAAE,OAAO,CAAC;IACxB,kBAAkB,EAAE,MAAM,CAAC;IAC3B,QAAQ,EAAE,MAAM,GAAG,IAAI,CAAC;IACxB,OAAO,EAAE,MAAM,CAAC;IAChB,MAAM,EAAE,MAAM,CAAC;CAClB"}

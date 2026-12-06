@@ -1,0 +1,1 @@
+{"version":3,"file":"downloadAdmission.d.ts","sourceRoot":"","sources":["../../../src/cdn/util/downloadAdmission.ts"],"names":[],"mappings":"AAAA,OAAO,EAAE,QAAQ,EAAE,MAAM,aAAa,CAAC;AAGvC,eAAO,MAAM,mBAAmB,QAAmB,CAAC;AAMpD,wBAAgB,aAAa,IAAI,MAAM,IAAI,CAS1C;AAED,wBAAgB,YAAY,CAAC,IAAI,EAAE,MAAM,GAAG,MAAM,IAAI,CAWrD;AAED,wBAAsB,eAAe,CAAC,MAAM,EAAE,QAAQ,EAAE,IAAI,EAAE,MAAM;;;GA8BnE"}

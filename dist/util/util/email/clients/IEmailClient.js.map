@@ -1,0 +1,1 @@
+{"version":3,"file":"IEmailClient.js","sourceRoot":"","sources":["../../../../../src/util/util/email/clients/IEmailClient.ts"],"names":[],"mappings":";;;AAYA;IACI,KAAK,CAAC,IAAI;QACN,OAAO;IACX,CAAC;IACD,QAAQ,CAAC,KAAa;QAClB,8EAA8E;QAC9E,MAAM,CAAC,GAAG,KAAK,CAAC;QAChB,MAAM,IAAI,KAAK,CAAC,yBAAyB,CAAC,CAAC;IAC/C,CAAC;CACJ"}

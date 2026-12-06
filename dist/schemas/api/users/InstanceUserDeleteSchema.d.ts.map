@@ -1,0 +1,1 @@
+{"version":3,"file":"InstanceUserDeleteSchema.d.ts","sourceRoot":"","sources":["../../../../src/schemas/api/users/InstanceUserDeleteSchema.ts"],"names":[],"mappings":"AAAA,MAAM,MAAM,wBAAwB,GAAG,+BAA+B,GAAG,SAAS,CAAC;AACnF,MAAM,WAAW,+BAA+B;IAC5C;;OAEG;IACH,MAAM,CAAC,EAAE,MAAM,CAAC;IAChB,kBAAkB,CAAC,EAAE,OAAO,CAAC;CAChC"}

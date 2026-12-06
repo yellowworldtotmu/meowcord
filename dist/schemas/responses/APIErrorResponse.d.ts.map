@@ -1,0 +1,1 @@
+{"version":3,"file":"APIErrorResponse.d.ts","sourceRoot":"","sources":["../../../src/schemas/responses/APIErrorResponse.ts"],"names":[],"mappings":"AAAA,MAAM,WAAW,gBAAgB;IAC7B,IAAI,EAAE,MAAM,CAAC;IACb,OAAO,EAAE,MAAM,CAAC;IAChB,MAAM,EAAE;QACJ,CAAC,GAAG,EAAE,MAAM,GAAG;YACX,OAAO,EAAE;gBACL,OAAO,EAAE,MAAM,CAAC;gBAChB,IAAI,EAAE,MAAM,CAAC;aAChB,EAAE,CAAC;SACP,CAAC;KACL,CAAC;CACL"}

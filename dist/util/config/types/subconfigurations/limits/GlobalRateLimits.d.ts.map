@@ -1,0 +1,1 @@
+{"version":3,"file":"GlobalRateLimits.d.ts","sourceRoot":"","sources":["../../../../../../src/util/config/types/subconfigurations/limits/GlobalRateLimits.ts"],"names":[],"mappings":"AAAA,qBAAa,gBAAgB;IACzB,QAAQ,EAAE,eAAe,CAIvB;IACF,WAAW,EAAE,eAAe,CAI1B;CACL;AAED,qBAAa,eAAe;IACxB,KAAK,EAAE,MAAM,CAAO;IACpB,MAAM,EAAE,MAAM,CAAkB;IAChC,OAAO,EAAE,OAAO,CAAQ;CAC3B"}

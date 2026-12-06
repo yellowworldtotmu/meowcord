@@ -1,0 +1,1 @@
+{"version":3,"file":"AttachmentListResponse.d.ts","sourceRoot":"","sources":["../../../../src/schemas/api/spacebar/AttachmentListResponse.ts"],"names":[],"mappings":"AAAA,OAAO,EAAE,mBAAmB,EAAE,gBAAgB,EAAE,MAAM,mBAAmB,CAAC;AAE1E,MAAM,WAAW,sBAAsB;IACnC,KAAK,EAAE;QACH,UAAU,EAAE,gBAAgB,CAAC;QAC7B,iBAAiB,EAAE,mBAAmB,CAAC;KAC1C,EAAE,CAAC;IACJ,KAAK,EAAE,MAAM,CAAC;CACjB"}

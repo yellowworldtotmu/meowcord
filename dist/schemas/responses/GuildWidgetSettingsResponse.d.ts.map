@@ -1,0 +1,1 @@
+{"version":3,"file":"GuildWidgetSettingsResponse.d.ts","sourceRoot":"","sources":["../../../src/schemas/responses/GuildWidgetSettingsResponse.ts"],"names":[],"mappings":"AAAA,OAAO,EAAE,SAAS,EAAE,MAAM,gBAAgB,CAAC;AAE3C,MAAM,WAAW,2BAA2B;IACxC,OAAO,EAAE,OAAO,CAAC;IACjB,UAAU,EAAE,SAAS,GAAG,IAAI,CAAC;CAChC"}

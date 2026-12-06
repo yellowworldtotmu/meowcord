@@ -1,0 +1,1 @@
+{"version":3,"file":"ValidRegistrationTokens.d.ts","sourceRoot":"","sources":["../../../src/database/entities/ValidRegistrationTokens.ts"],"names":[],"mappings":"AAAA,OAAO,EAAE,UAAU,EAAiC,MAAM,SAAS,CAAC;AAEpE,qBAGa,sBAAuB,SAAQ,UAAU;IAElD,KAAK,EAAE,MAAM,CAAC;IAGd,UAAU,EAAE,IAAI,CAAc;IAG9B,UAAU,EAAE,IAAI,CAAC;CACpB"}

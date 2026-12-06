@@ -1,0 +1,1 @@
+{"version":3,"file":"GuildLimits.d.ts","sourceRoot":"","sources":["../../../../../../src/util/config/types/subconfigurations/limits/GuildLimits.ts"],"names":[],"mappings":"AAAA,qBAAa,WAAW;IACpB,QAAQ,EAAE,MAAM,CAAQ;IACxB,SAAS,EAAE,MAAM,CAAQ;IACzB,WAAW,EAAE,MAAM,CAAO;IAC1B,UAAU,EAAE,MAAM,CAAY;IAC9B,WAAW,EAAE,MAAM,CAAS;IAC5B,eAAe,EAAE,MAAM,CAAO;IAC9B,qBAAqB,EAAE,MAAM,CAAS;CACzC"}

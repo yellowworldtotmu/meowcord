@@ -1,0 +1,1 @@
+{"version":3,"file":"IpDataClient.d.ts","sourceRoot":"","sources":["../../../../../src/util/util/networking/ipdata/IpDataClient.ts"],"names":[],"mappings":"AAEA,OAAO,EAAE,sBAAsB,EAAE,MAAM,yBAAyB,CAAC;AAEjE,qBAAa,YAAY;IACrB,OAAO,CAAC,MAAM,CAAC,WAAW,CAMZ;IAEd,OAAa,SAAS,CAAC,EAAE,EAAE,MAAM,GAAG,OAAO,CAAC,sBAAsB,GAAG,IAAI,CAAC,CAczE;CACJ"}

@@ -1,0 +1,1 @@
+{"version":3,"file":"ConnectionStore.d.ts","sourceRoot":"","sources":["../../../src/util/connections/ConnectionStore.ts"],"names":[],"mappings":"AAAA,OAAO,EAAE,UAAU,EAAE,MAAM,cAAc,CAAC;AAC1C,OAAO,EAAE,qBAAqB,EAAE,MAAM,yBAAyB,CAAC;AAEhE,qBAAa,eAAe;IACxB,OAAc,WAAW,EAAE,GAAG,CAAC,MAAM,EAAE,UAAU,GAAG,qBAAqB,CAAC,CAAa;CAC1F"}

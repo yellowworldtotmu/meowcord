@@ -1,0 +1,1 @@
+{"version":3,"file":"ApiConfiguration.d.ts","sourceRoot":"","sources":["../../../../src/util/config/types/ApiConfiguration.ts"],"names":[],"mappings":"AAAA,OAAO,EAAE,qBAAqB,EAAE,MAAM,yBAAyB,CAAC;AAEhE,qBAAa,gBAAiB,SAAQ,qBAAqB;IACvD,cAAc,EAAE,MAAM,CAAO;IAC7B,cAAc,EAAE,MAAM,EAAE,CAAwB;CACnD"}

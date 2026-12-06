@@ -1,0 +1,1 @@
+{"version":3,"file":"automodRegexMatch.d.ts","sourceRoot":"","sources":["../../../../src/api/util/utility/automodRegexMatch.ts"],"names":[],"mappings":"AAAA,MAAM,MAAM,iBAAiB,GAAG;IAAE,OAAO,EAAE,MAAM,CAAC;IAAC,KAAK,EAAE,MAAM,CAAA;CAAE,CAAC;AAEnE,wBAAgB,kBAAkB,CAAC,OAAO,EAAE,MAAM,EAAE,QAAQ,EAAE,MAAM,EAAE,uBAarE"}

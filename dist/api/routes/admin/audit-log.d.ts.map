@@ -1,0 +1,1 @@
+{"version":3,"file":"audit-log.d.ts","sourceRoot":"","sources":["../../../../src/api/routes/admin/audit-log.ts"],"names":[],"mappings":"AAUA,QAAA,MAAM,MAAM,4CAAgC,CAAC;AA0C7C,eAAO,MAAM,eAAe,aAAc,MAAM,GAAG,IAAI,GAAG,SAAS,UAAU,MAAM,GAAG,SAAS,UAAU,OAAO,kBAQ/G,CAAC;eAwFa,MAAM"}

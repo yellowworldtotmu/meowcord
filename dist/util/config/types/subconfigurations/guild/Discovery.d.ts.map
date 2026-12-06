@@ -1,0 +1,1 @@
+{"version":3,"file":"Discovery.d.ts","sourceRoot":"","sources":["../../../../../../src/util/config/types/subconfigurations/guild/Discovery.ts"],"names":[],"mappings":"AAAA,qBAAa,sBAAsB;IAC/B,aAAa,EAAE,OAAO,CAAS;IAC/B,iBAAiB,EAAE,OAAO,CAAS;IACnC,MAAM,EAAE,MAAM,CAAK;IACnB,KAAK,EAAE,MAAM,CAAM;IAEnB,gBAAgB,EAAE,OAAO,CAAS;CACrC"}

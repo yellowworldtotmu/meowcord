@@ -1,0 +1,1 @@
+{"version":3,"file":"EmbedConfiguration.d.ts","sourceRoot":"","sources":["../../../../src/util/config/types/EmbedConfiguration.ts"],"names":[],"mappings":"AAAA,qBAAa,kBAAkB;IAC3B,gBAAgB,EAAE,MAAM,GAAG,IAAI,CAAQ;IAEvC,OAAO,4BAAmC;CAC7C;AAED,qBAAa,yBAAyB;IAClC,gBAAgB,EAAE,OAAO,CAAS;IAClC,SAAS,EAAE,MAAM,GAAG,IAAI,CAAQ;IAChC,MAAM,EAAE,MAAM,GAAG,IAAI,CAAQ;CAChC"}

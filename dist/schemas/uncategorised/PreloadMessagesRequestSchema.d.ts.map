@@ -1,0 +1,1 @@
+{"version":3,"file":"PreloadMessagesRequestSchema.d.ts","sourceRoot":"","sources":["../../../src/schemas/uncategorised/PreloadMessagesRequestSchema.ts"],"names":[],"mappings":"AAAA,OAAO,EAAE,oBAAoB,EAAE,MAAM,mBAAmB,CAAC;AAEzD,MAAM,WAAW,4BAA4B;IACzC,QAAQ,CAAC,EAAE,oBAAoB,CAAC;IAChC,WAAW,CAAC,EAAE,oBAAoB,CAAC;CACtC"}

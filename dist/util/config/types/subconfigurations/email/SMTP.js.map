@@ -1,0 +1,1 @@
+{"version":3,"file":"SMTP.js","sourceRoot":"","sources":["../../../../../../src/util/config/types/subconfigurations/email/SMTP.ts"],"names":[],"mappings":";;;AAAA;IACI,IAAI,GAAkB,IAAI,CAAC;IAC3B,IAAI,GAAkB,IAAI,CAAC;IAC3B,MAAM,GAAmB,IAAI,CAAC;IAC9B,QAAQ,GAAY,KAAK,CAAC;IAC1B,aAAa,GAAY,KAAK,CAAC;IAC/B,QAAQ,GAAkB,IAAI,CAAC;IAC/B,QAAQ,GAAkB,IAAI,CAAC;CAClC"}

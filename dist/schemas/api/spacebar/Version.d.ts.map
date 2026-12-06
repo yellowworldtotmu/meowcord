@@ -1,0 +1,1 @@
+{"version":3,"file":"Version.d.ts","sourceRoot":"","sources":["../../../../src/schemas/api/spacebar/Version.ts"],"names":[],"mappings":"AAAA,MAAM,WAAW,uBAAuB;IACpC,cAAc,EAAE,MAAM,CAAC;IACvB,OAAO,EAAE;QACL,GAAG,EAAE,MAAM,GAAG,IAAI,CAAC;QACnB,YAAY,EAAE,MAAM,CAAC;KACxB,CAAC;CACL"}

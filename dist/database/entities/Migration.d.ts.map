@@ -1,0 +1,1 @@
+{"version":3,"file":"Migration.d.ts","sourceRoot":"","sources":["../../../src/database/entities/Migration.ts"],"names":[],"mappings":"AAAA,OAAO,EAA0C,UAAU,EAAE,MAAM,SAAS,CAAC;AAE7E,qBAGa,SAAU,SAAQ,UAAU;IAErC,EAAE,EAAE,MAAM,CAAC;IAGX,SAAS,EAAE,MAAM,CAAC;IAGlB,IAAI,EAAE,MAAM,CAAC;CAChB"}

@@ -1,0 +1,1 @@
+{"version":3,"file":"GuildWelcomeScreen.d.ts","sourceRoot":"","sources":["../../../src/schemas/responses/GuildWelcomeScreen.ts"],"names":[],"mappings":"AAAA,MAAM,WAAW,kBAAkB;IAC/B,OAAO,EAAE,OAAO,CAAC;IACjB,WAAW,EAAE,MAAM,CAAC;IACpB,gBAAgB,EAAE;QACd,WAAW,EAAE,MAAM,CAAC;QACpB,QAAQ,CAAC,EAAE,MAAM,CAAC;QAClB,UAAU,CAAC,EAAE,MAAM,CAAC;QACpB,UAAU,EAAE,MAAM,CAAC;KACtB,EAAE,CAAC;CACP"}

@@ -1,0 +1,1 @@
+{"version":3,"file":"Video.d.ts","sourceRoot":"","sources":["../../../src/webrtc/opcodes/Video.ts"],"names":[],"mappings":"AACA,OAAO,EAAmC,YAAY,EAAE,eAAe,EAAE,MAAM,kBAAkB,CAAC;AAmBlG,wBAAsB,OAAO,CAAC,IAAI,EAAE,eAAe,EAAE,OAAO,EAAE,YAAY,iBAwGzE;AAGD,wBAAsB,oBAAoB,CAAC,IAAI,EAAE,eAAe,GAAG,OAAO,CAAC,IAAI,CAAC,CAkE/E"}

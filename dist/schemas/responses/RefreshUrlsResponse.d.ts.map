@@ -1,0 +1,1 @@
+{"version":3,"file":"RefreshUrlsResponse.d.ts","sourceRoot":"","sources":["../../../src/schemas/responses/RefreshUrlsResponse.ts"],"names":[],"mappings":"AAAA,MAAM,WAAW,YAAY;IACzB,QAAQ,EAAE,MAAM,CAAC;IACjB,SAAS,EAAE,MAAM,CAAC;CACrB;AAED,MAAM,WAAW,mBAAmB;IAChC,cAAc,EAAE,YAAY,EAAE,CAAC;CAClC"}

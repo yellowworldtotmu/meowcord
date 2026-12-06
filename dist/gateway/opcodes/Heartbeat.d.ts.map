@@ -1,0 +1,1 @@
+{"version":3,"file":"Heartbeat.d.ts","sourceRoot":"","sources":["../../../src/gateway/opcodes/Heartbeat.ts"],"names":[],"mappings":"AACA,OAAO,EAAW,OAAO,EAAE,SAAS,EAAE,MAAM,mBAAmB,CAAC;AAWhE,MAAM,WAAW,UAAU;IACvB,GAAG,EAAE,MAAM,CAAC;IACZ,MAAM,EAAE,OAAO,CAAC;IAChB,OAAO,EAAE,MAAM,EAAE,CAAC;CACrB;AAID,wBAAsB,WAAW,CAAC,IAAI,EAAE,SAAS,EAAE,IAAI,EAAE,OAAO,iBAsB/D"}

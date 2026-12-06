@@ -1,0 +1,1 @@
+{"version":3,"file":"EmailDomainLookupResponse.d.ts","sourceRoot":"","sources":["../../../src/schemas/responses/EmailDomainLookupResponse.ts"],"names":[],"mappings":"AAAA,MAAM,WAAW,QAAQ;IACrB,IAAI,EAAE,MAAM,CAAC;IACb,EAAE,EAAE,MAAM,CAAC;IACX,IAAI,EAAE,MAAM,CAAC;CAChB;AAED,MAAM,WAAW,yBAAyB;IACtC,WAAW,EAAE,QAAQ,EAAE,CAAC;IACxB,kBAAkB,EAAE,OAAO,CAAC;CAC/B"}

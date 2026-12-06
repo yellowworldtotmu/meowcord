@@ -1,0 +1,1 @@
+{"version":3,"file":"generate-registration-tokens.d.ts","sourceRoot":"","sources":["../../../../src/api/routes/auth/generate-registration-tokens.ts"],"names":[],"mappings":"AAAA,OAAO,EAAqB,MAAM,EAAE,MAAM,SAAS,CAAC;AAOpD,QAAA,MAAM,MAAM,EAAE,MAAsC,CAAC;eAkDtC,MAAM"}

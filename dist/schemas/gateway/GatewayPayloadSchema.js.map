@@ -1,0 +1,1 @@
+{"version":3,"file":"GatewayPayloadSchema.js","sourceRoot":"","sources":["../../../src/schemas/gateway/GatewayPayloadSchema.ts"],"names":[],"mappings":";;;AAAA,wCAAwC;AACxC,gDAA6C;AAEhC,QAAA,aAAa,GAAG;IACzB,EAAE,EAAE,MAAM;IACV,EAAE,EAAE,IAAI,aAAK,CAAC,MAAM,EAAE,MAAM,CAAC,EAAE,mCAAmC;IAClE,EAAE,EAAE,MAAM;IACV,EAAE,EAAE,MAAM;CACb,CAAC"}
