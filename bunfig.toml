@@ -1,2 +1,4 @@
+preload = ["./scripts/render-preload.js"]
+
 [run]
 bun = true
