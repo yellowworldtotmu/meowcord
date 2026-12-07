@@ -1,0 +1,1 @@
+"use strict";(this.webpackChunkdiscord_app=this.webpackChunkdiscord_app||[]).push([["907467"],{935686(p,s,c){p.exports={U:"arrow__6c50b",up:"up__6c50b"}}}]);
