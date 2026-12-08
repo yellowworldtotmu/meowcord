@@ -5,7 +5,7 @@ import { Router, Response, Request } from "express";
 import { fileTypeFromBuffer } from "file-type";
 import { Config, DEFAULT_AVATARS_FOLDER, defaultAvatarSvg, isRequestSignature } from "@spacebar/util";
 import { HTTPError } from "lambert-server/HTTPError";
-import { storage, internalUpload, setCacheControl, safeMediaType } from "../util";
+import { storage, internalUpload, setCacheControl, safeMediaType, sendDefaultAvatar } from "../util";
 import { sendRemoteFallback } from "../util/federationMedia";
 
 // TODO: generate different sizes of icon
@@ -74,7 +74,10 @@ export const getAvatar = async (req: Request, res: Response) => {
         if (await fs.stat(fallback).catch(() => null)) return res.type("png").sendFile(fallback, { cacheControl: false, dotfiles: "allow" });
         return res.type("image/svg+xml").send(defaultAvatarSvg(0));
     }
-    if (!file) throw new HTTPError("not found", 404);
+    if (!file) {
+        if (await sendDefaultAvatar(res, user_id)) return;
+        throw new HTTPError("not found", 404);
+    }
     const type = await fileTypeFromBuffer(file);
 
     res.set("Content-Type", safeMediaType(type?.mime));
