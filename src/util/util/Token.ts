@@ -350,6 +350,13 @@ export async function generateToken(id: string, isAdminSession: boolean = false,
     await assertNotSuspended(id);
     const iat = Math.floor(Date.now() / 1000);
     const keyPair = JwtKeypairManager.keypair;
+    // The generated ES512 keypair lives in the working directory, which is
+    // ephemeral on hosts like Render: every restart/deploy would otherwise
+    // invalidate all existing sessions and leave clients unauthenticated (no
+    // profiles or avatars) until the user signs in again. When no keypair is
+    // configured explicitly, sign with the instance's stable jwtSecret, which
+    // checkToken already accepts.
+    const stableSecret = !process.env.JWT_PRIVATE_KEY && Config.get().security.jwtSecret;
 
     const session =
         existingSession ??
@@ -380,9 +387,9 @@ export async function generateToken(id: string, isAdminSession: boolean = false,
         } as UserTokenData["decoded"];
         jwt.sign(
             payload,
-            keyPair.privateKey,
+            stableSecret || keyPair.privateKey,
             {
-                algorithm: "ES512",
+                algorithm: stableSecret ? "HS256" : "ES512",
             },
             (err, token) => {
                 if (err) return rej(err);
