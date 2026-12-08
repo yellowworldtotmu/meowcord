@@ -9,6 +9,7 @@ import { Config } from "../../util/util/Config";
 import { Storage, StorageRead } from "./Storage";
 import { storageOwnership } from "./storageOwnership";
 import { StorageInventoryReferences } from "./storageInventoryReferences";
+import { runStorageTransaction } from "./storageQueryRunner";
 
 interface StoredObject {
     path: string;
@@ -54,7 +55,7 @@ export class QuotaStorage implements Storage {
             if (!isSqlite()) await runner.query("SELECT pg_advisory_lock(hashtextextended($1,17014))", [this.namespace]);
             else await runner.startTransaction();
             try {
-                return await callback(runner);
+                return await runStorageTransaction(runner, () => callback(runner));
             } finally {
                 if (isSqlite()) await runner.commitTransaction();
             }
