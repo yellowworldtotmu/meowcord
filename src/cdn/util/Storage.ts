@@ -37,6 +37,19 @@ if (process.env.STORAGE_PROVIDER === "file" || !process.env.STORAGE_PROVIDER) {
 
     const { FileStorage } = require("./FileStorage");
     storage = new FileStorage();
+} else if (process.env.STORAGE_PROVIDER === "database") {
+    let location = process.env.STORAGE_LOCATION;
+    if (location) {
+        location = path.resolve(location);
+    } else {
+        location = path.join(process.cwd(), "files");
+    }
+    if (!fs.existsSync(location)) fs.mkdirSync(location);
+    process.env.STORAGE_LOCATION = location;
+
+    const { FileStorage } = require("./FileStorage");
+    const { DatabaseStorage } = require("./DatabaseStorage");
+    storage = new DatabaseStorage(new FileStorage());
 } else if (process.env.STORAGE_PROVIDER === "s3") {
     try {
         require("@aws-sdk/client-s3");
@@ -90,7 +103,9 @@ storage = new QuotaStorage(
     storage!,
     process.env.STORAGE_PROVIDER === "s3"
         ? `s3:${process.env.STORAGE_ENDPOINT}:${process.env.STORAGE_BUCKET}:${process.env.STORAGE_LOCATION ?? ""}`
-        : `file:${process.env.STORAGE_LOCATION}`,
+        : process.env.STORAGE_PROVIDER === "database"
+          ? `database:${process.env.STORAGE_LOCATION}`
+          : `file:${process.env.STORAGE_LOCATION}`,
 );
 
 export const useStorage = (backend: Storage) => {
