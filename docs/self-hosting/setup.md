@@ -59,6 +59,7 @@ Compose passes these from `.env` and refuses to start without the first three. `
 | `E2EE_RECOVERY_KEY_FILE`, `E2EE_RECOVERY_MASTER_KEY` | The encryption recovery key's path inside the container, `/data/state/.e2ee-recovery.key` by default, or the key itself. Never change it once recovery records exist. |
 | `CLIENT_CONCURRENCY` | Parallel downloads for the client service, 8 by default. |
 | `LOG_REQUESTS` | Status codes whose requests the server logs, `500,501` by default. |
+| `STORAGE_PROVIDER`, `STORAGE_LOCATION`, `STORAGE_DATABASE_MAX_OBJECT_BYTES`, `STORAGE_DATABASE_MAX_BYTES` | `file` by default, which writes uploads under `STORAGE_LOCATION`. `database` keeps them in PostgreSQL and spills objects over 16 MiB, or past 128 MiB in total, to that directory. `s3` uses `STORAGE_REGION`, `STORAGE_BUCKET`, `STORAGE_ENDPOINT` and `STORAGE_FORCE_PATH_STYLE`. |
 | `REVISION`, `REVISION_TIME` | Commit hash and commit time in Unix seconds, set as shown in [Updates](#updates). |
 
 ## Operator account
@@ -145,6 +146,8 @@ docker compose up -d
 The restore script checks the checksums, refuses a database or volume that has data and restores the dump in one transaction.
 
 `cdn.storageQuota` caps storage at 100 GiB for the instance and 10 GiB per account by default, see [limits.md](../security/limits.md#storage-quotas).
+
+A host whose disk is wiped on restart, such as a Render free web service, loses uploads under `STORAGE_LOCATION`. Set `STORAGE_PROVIDER=database` there so avatars, banners, icons and emoji stay in PostgreSQL; attachments over `STORAGE_DATABASE_MAX_OBJECT_BYTES` still go to the disk.
 
 ## Updates
 
