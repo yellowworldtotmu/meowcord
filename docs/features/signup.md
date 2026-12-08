@@ -37,6 +37,10 @@ While `security.captcha.blockAutomatedBrowsers` is on, a Cap core challenge also
 
 This stops headless Chromium driven by Playwright, Puppeteer or Selenium with their default settings. A real browser or a paid solving service gets through and still pays the proof of work and the rate limits.
 
+## Disabling the signup captcha from the environment
+
+On a host that regenerates `config.json` at every start, the Captcha card's `register.requireCaptcha` is overwritten on each restart. The Render preload, `scripts/render-preload.js` (loaded from `bunfig.toml`), rewrites that file with `register.requireCaptcha: false` while `DISABLE_SIGNUP_CAPTCHA` is exactly `true`. It only affects registration: `login.requireCaptcha` and `passwordReset.requireCaptcha` keep their values. Remove the variable, or set it to anything else, and restart to require the signup captcha again. Without the captcha, a public instance accepts scripted signups, so the signup scoring in [automod.md](automod.md) and the limits per address are the only checks left.
+
 ## Email
 
 The signup form has no email field by default, because `assets/client_patches/55-simple-signup.js` removes Discord's. Site settings has 3 switches under Registration:
