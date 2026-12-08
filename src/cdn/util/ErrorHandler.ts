@@ -55,6 +55,9 @@ export function ErrorHandler(error: Error & { type?: string }, req: Request, res
         }
 
         if (httpcode > 511) httpcode = 400;
+        // A failed media fetch is transient (the object may be uploaded later),
+        // so never let the CDN's long immutable cache header stick to an error.
+        if (httpcode >= 400) res.setHeader("Cache-Control", "no-store, max-age=0");
 
         res.status(httpcode).json({ code, message, errors, _ajvErrors, request: `${req.method} ${req.url}` });
     } catch (error) {

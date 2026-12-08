@@ -9,8 +9,10 @@ export function setCacheControl(req: Request, res: Response, next: NextFunction)
 }
 
 export function setCacheControlNotFound(req: Request, res: Response) {
-    const cacheDuration = 60; // 1 minute
-    res.setHeader("Cache-Control", `public, max-age=${cacheDuration}, s-maxage=${cacheDuration}, immutable`);
+    // Media that does not exist yet can be uploaded later under the same URL, so
+    // a miss must not be cached (the previous 60s "immutable" header made fresh
+    // uploads invisible for a minute and, for avatars, inherited 6 hours).
+    res.setHeader("Cache-Control", "no-store, max-age=0");
     res.status(404).send(`${req.path.slice(0, 256)} not found`);
 }
 

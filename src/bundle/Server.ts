@@ -30,9 +30,12 @@ const wrtcWsPort = Number(process.env.WRTC_WS_PORT) || undefined;
 const production = process.env.NODE_ENV == "development" ? false : true;
 server.on("request", app);
 
-const api = new SpacebarServer({ server, port, production, app });
-const cdn = new CDNServer({ server, port, production, app });
-const gateway = new GatewayServer({ server, port, production, app });
+// The bundle mounts every server on one http server and opens the port itself
+// once all routes are ready (see the end of main), so the individual servers
+// must not listen on their own.
+const api = new SpacebarServer({ server, port, production, app, listen: false });
+const cdn = new CDNServer({ server, port, production, app, listen: false });
+const gateway = new GatewayServer({ server, port, production, app, listen: false });
 const webrtc = new WebrtcServer({
     server: undefined,
     port: wrtcWsPort ?? port,
@@ -85,6 +88,23 @@ async function main() {
     );
 
     await clearCallStateOnStartup();
+    await api.start();
+    await Promise.all([cdn.start(), gateway.start(), webrtc.start()]);
+    TestClient(app);
+    app.use((error: Error & { status?: number; statusCode?: number }, req: express.Request, res: express.Response, next: express.NextFunction) => {
+        if (res.headersSent) return next(error);
+        const status = error instanceof URIError ? 400 : (error.status ?? error.statusCode ?? 500);
+        if (status >= 500) console.error(`[Server] ${req.method} ${req.path}`, error);
+        res.status(status >= 400 && status < 600 ? status : 500).json({
+            code: 0,
+            message: error instanceof URIError ? "The request URL contains a malformed escape sequence." : status >= 500 ? "500: Internal Server Error" : error.message,
+        });
+    });
+
+    // Listen only now that the API, CDN, gateway and client routes are all
+    // mounted. Previously the port opened before api.start()/cdn.start(), so a
+    // cold start served 404s for avatars, banners and the web client until the
+    // services finished initialising.
     await new Promise((resolve) => void server.listen({ port }, () => resolve(undefined)));
     const httpsPort = Number(process.env.HTTPS_PORT) || port;
     if (process.env.TLS_CERT && process.env.TLS_KEY) {
@@ -128,18 +148,6 @@ async function main() {
         } else await new Promise((resolve) => void secure.listen({ port: httpsPort }, () => resolve(undefined)));
         console.log(`[Server] ${green(`Serving HTTPS with HTTP/2 on port ${bold(httpsPort)}`)}`);
     }
-    await api.start();
-    await Promise.all([cdn.start(), gateway.start(), webrtc.start()]);
-    TestClient(app);
-    app.use((error: Error & { status?: number; statusCode?: number }, req: express.Request, res: express.Response, next: express.NextFunction) => {
-        if (res.headersSent) return next(error);
-        const status = error instanceof URIError ? 400 : (error.status ?? error.statusCode ?? 500);
-        if (status >= 500) console.error(`[Server] ${req.method} ${req.path}`, error);
-        res.status(status >= 400 && status < 600 ? status : 500).json({
-            code: 0,
-            message: error instanceof URIError ? "The request URL contains a malformed escape sequence." : status >= 500 ? "500: Internal Server Error" : error.message,
-        });
-    });
 
     if (fs.existsSync("/proc/self/comm")) fs.writeFileSync("/proc/self/comm", `spacebar-bundle-${cluster.worker ? cluster.worker.id : port}`);
     process.title = `sb-bundle-${cluster.worker ? cluster.worker.id : port}`;

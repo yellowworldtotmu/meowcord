@@ -8,6 +8,8 @@ export type ServerOptions = {
     serverInitLogging: boolean;
     server: http.Server;
     app: Application;
+    /** set to false when several servers share one http server and the caller opens the port itself */
+    listen?: boolean;
 };
 
 export class Server {
@@ -32,7 +34,7 @@ export class Server {
 
     async start() {
         const server = this.http || this.app;
-        if (!server.listening) {
+        if (this.options.listen !== false && !server.listening) {
             await new Promise<void>((res) => {
                 this.http = server.listen(this.options.port, () => res());
             });
