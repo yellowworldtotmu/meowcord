@@ -21,3 +21,18 @@ try {
 } catch (error) {
     console.error("[preload] body limit", error.message);
 }
+
+// 3) The start command writes a fresh config.json on every boot. Disable the
+//    sign-up captcha for this instance when DISABLE_SIGNUP_CAPTCHA=true, so
+//    accounts can be provisioned through the API. Unset the variable and
+//    restart to require the captcha again.
+try {
+    const path = process.env.CONFIG_PATH;
+    if (process.env.DISABLE_SIGNUP_CAPTCHA === "true" && path && fs.existsSync(path)) {
+        const config = JSON.parse(fs.readFileSync(path, "utf8"));
+        config.register = { ...(config.register ?? {}), requireCaptcha: false };
+        fs.writeFileSync(path, JSON.stringify(config, null, 2));
+    }
+} catch (error) {
+    console.error("[preload] signup captcha", error.message);
+}
