@@ -66,7 +66,15 @@ export const getAvatar = async (req: Request, res: Response) => {
     const path = `${pathPrefix}/${guild_id}/${hash}`;
 
     const file = await storage.get(path);
-    if (!file) return setCacheControlNotFound(req, res);
+    if (!file) {
+        // The client resolves a guild profile banner through the discovery splash URL,
+        // but the API stores it under guild-space. Serve the same content hash there.
+        const customBanner = await storage.get(`guild-space/${guild_id}/banner/${hash}`);
+        if (!customBanner) return setCacheControlNotFound(req, res);
+        const type = await fileTypeFromBuffer(customBanner);
+        res.set("Content-Type", safeMediaType(type?.mime));
+        return res.send(customBanner);
+    }
     const type = await fileTypeFromBuffer(file);
 
     res.set("Content-Type", safeMediaType(type?.mime));
