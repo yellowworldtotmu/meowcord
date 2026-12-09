@@ -93,7 +93,12 @@ func handleJoin(clientID string) error {
 		return fmt.Errorf("client %s already joined", clientID)
 	}
 
-	pc, err := webrtcAPI.NewPeerConnection(webrtc.Configuration{})
+	peerConfig := webrtc.Configuration{}
+	if turnServers := getTurnClientServers(); len(turnServers) > 0 {
+		peerConfig.ICEServers = turnServers
+		peerConfig.ICETransportPolicy = webrtc.ICETransportPolicyRelay
+	}
+	pc, err := webrtcAPI.NewPeerConnection(peerConfig)
 	if err != nil {
 		return fmt.Errorf("NewPeerConnection: %w", err)
 	}
@@ -487,9 +492,16 @@ func main() {
 		log.Fatalf("createMediaEngine: %v", err)
 	}
 
-	// setting engine: ICE-lite + single UDP port
+	// setting engine: ICE-lite + single UDP port, unless a TURN relay is used
 	settingEngine := webrtc.SettingEngine{}
-	settingEngine.SetLite(true)
+	if err := loadTurnClient(); err != nil {
+		log.Fatalf("TURN client: %v", err)
+	}
+	if len(getTurnClientServers()) > 0 {
+		settingEngine.SetLite(false)
+	} else {
+		settingEngine.SetLite(true)
+	}
 
 	// restrict to UDP4 to improve compatibility with Firefox's strict ICE parser
 	settingEngine.SetNetworkTypes([]webrtc.NetworkType{webrtc.NetworkTypeUDP4})
@@ -546,7 +558,7 @@ func main() {
 	}
 
 	// Create an InterceptorRegistry. This is the user configurable RTP/RTCP Pipeline.
-	// This provides NACKs, RTCP Reports and other features. If you use `webrtc.NewPeerConnection`
+	// This provides NACKs, RTCP Reports, and other features. If you use `webrtc.NewPeerConnection`
 	// this is enabled by default. If you are manually managing You MUST create a InterceptorRegistry
 	// for each PeerConnection.
 	interceptorRegistry := &interceptor.Registry{}

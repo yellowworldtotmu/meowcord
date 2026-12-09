@@ -13,6 +13,7 @@ export interface IpcPayload {
     blockVideo?: boolean;
     deaf?: boolean;
     remote?: string;
+    servers?: { urls: string[]; username: string; credential: string }[];
 }
 
 interface IpcMessage {
