@@ -11,6 +11,7 @@ const userIds = [],
     announcementIds = [],
     channelIds = [];
 const originalKeys = process.env.E2EE_SYSTEM_KEY_DIR,
+    originalSeed = process.env.E2EE_SYSTEM_KEY_SEED,
     originalSpool = process.env.ANNOUNCEMENT_SPOOL_DIR;
 const keypair = (curve) => crypto.generateKeyPairSync(curve);
 const pub = (pair) => pair.publicKey.export({ format: "jwk" }).x;
@@ -85,6 +86,7 @@ before(async () => {
     assert.equal(new URL(process.env.DATABASE).pathname, "/fosscord_codex_admin");
     temp = fs.mkdtempSync(path.join(os.tmpdir(), "fosscord-announcement-pg-"));
     process.env.E2EE_SYSTEM_KEY_DIR = path.join(temp, "keys");
+    delete process.env.E2EE_SYSTEM_KEY_SEED;
     process.env.ANNOUNCEMENT_SPOOL_DIR = path.join(temp, "spool");
     process.env.DB_POOL_SIZE = "1";
     process.env.APPLY_DB_MIGRATIONS = "false";
@@ -136,6 +138,8 @@ after(async () => {
     if (temp) fs.rmSync(temp, { recursive: true, force: true });
     if (originalKeys === undefined) delete process.env.E2EE_SYSTEM_KEY_DIR;
     else process.env.E2EE_SYSTEM_KEY_DIR = originalKeys;
+    if (originalSeed === undefined) delete process.env.E2EE_SYSTEM_KEY_SEED;
+    else process.env.E2EE_SYSTEM_KEY_SEED = originalSeed;
     if (originalSpool === undefined) delete process.env.ANNOUNCEMENT_SPOOL_DIR;
     else process.env.ANNOUNCEMENT_SPOOL_DIR = originalSpool;
 });

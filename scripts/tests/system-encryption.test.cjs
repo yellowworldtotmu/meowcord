@@ -60,7 +60,9 @@ const sign = (key, value) => crypto.sign(null, Buffer.from(value), key).toString
 async function harness() {
     const dir = fs.mkdtempSync(path.join(os.tmpdir(), "fosscord-system-crypto-"));
     const original = process.env.E2EE_SYSTEM_KEY_DIR;
+    const originalSeed = process.env.E2EE_SYSTEM_KEY_SEED;
     process.env.E2EE_SYSTEM_KEY_DIR = dir;
+    delete process.env.E2EE_SYSTEM_KEY_SEED;
     const identities = new Map(),
         devices = new Map();
     const identityRepo = {
@@ -153,6 +155,8 @@ async function harness() {
             fs.rmSync(dir, { recursive: true, force: true });
             if (original === undefined) delete process.env.E2EE_SYSTEM_KEY_DIR;
             else process.env.E2EE_SYSTEM_KEY_DIR = original;
+            if (originalSeed === undefined) delete process.env.E2EE_SYSTEM_KEY_SEED;
+            else process.env.E2EE_SYSTEM_KEY_SEED = originalSeed;
         },
     };
 }

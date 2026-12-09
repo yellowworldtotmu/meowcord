@@ -14,7 +14,7 @@ const suite = new CipherSuite({
 });
 const senderFlights = new Map<string, Promise<ManagedSender>>();
 const directory = () => process.env.E2EE_SYSTEM_KEY_DIR || path.join(path.dirname(path.resolve(process.env.CONFIG_PATH || "config.json")), ".e2ee-system");
-const keyUnavailable = () => new Error("System sender encryption keys are unavailable; restore the instance key files");
+const keyUnavailable = () => new Error("System sender encryption keys are unavailable; set E2EE_SYSTEM_KEY_SEED or restore the instance key files");
 // a host without a persistent disk keeps the seed in the environment instead of a file
 const seedFromEnvironment = () => {
     const value = process.env.E2EE_SYSTEM_KEY_SEED?.trim();
@@ -178,8 +178,7 @@ const registerSender = async (sender: User): Promise<ManagedSender> => {
             await identities.update({ user_id: sender.id }, { public_key: identityPublic, previous_key: null, rotation_signature: null });
             await devices.update({ user_id: sender.id }, { status: "revoked", revoked_at: new Date() });
         }
-        if (!known) {
-            await devices.update({ user_id: sender.id }, { status: "revoked", revoked_at: new Date() });
+        if (!known)
             await identities.insert({
                 user_id: sender.id,
                 public_key: identityPublic,
@@ -187,7 +186,6 @@ const registerSender = async (sender: User): Promise<ManagedSender> => {
                 rotation_signature: null,
                 created_at: new Date(),
             });
-        }
         const device = await devices.findOne({ where: { id: deviceId } });
         if (device && (device.user_id !== sender.id || device.status !== "active" || device.signing_key !== signingPublic || device.prekey_public !== prekeyPublic))
             throw keyUnavailable();
