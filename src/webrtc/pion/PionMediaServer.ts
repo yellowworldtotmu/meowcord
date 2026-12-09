@@ -171,7 +171,16 @@ export class PionMediaServer implements SignalingDelegate {
             ["-port", String(this._port), "-ip", this._ip, "-ipc", socketPath, ...(process.env.PION_SFU_VERBOSE ? ["-verbose"] : []), ...extraArgs],
             {
                 stdio: ["ignore", "pipe", "pipe"],
-                env: turnSettings().enabled ? { ...process.env, TURN_SECRET: turnSecret() } : { ...process.env, TURN_PORT: "0" },
+                env: (() => {
+                    const childEnv = { ...process.env };
+                    delete childEnv.TURN_KEY_ID;
+                    delete childEnv.TURN_KEY_API_TOKEN;
+                    delete childEnv.XIRSYS_IDENT;
+                    delete childEnv.XIRSYS_SECRET;
+                    delete childEnv.XIRSYS_CHANNEL;
+                    delete childEnv.XIRSYS_URL;
+                    return turnSettings().enabled ? { ...childEnv, TURN_SECRET: turnSecret() } : { ...childEnv, TURN_PORT: "0" };
+                })(),
             },
         );
         const log = (data: Buffer) => {
@@ -278,6 +287,33 @@ export class PionMediaServer implements SignalingDelegate {
         const client = webRtcClient as unknown as PionClient;
         const lines = sdp.split(/\r?\n/).map((line) => line.trim());
         const attribute = (name: string) => lines.find((line) => line.startsWith(`a=${name}:`))?.slice(name.length + 3);
+        const isPublicIPv4 = (value: string) => {
+            const parts = value.split(".").map(Number);
+            if (parts.length !== 4 || parts.some((part) => !Number.isInteger(part) || part < 0 || part > 255)) return false;
+            return !(
+                parts[0] === 0 ||
+                parts[0] === 10 ||
+                parts[0] === 127 ||
+                parts[0] >= 224 ||
+                (parts[0] === 169 && parts[1] === 254) ||
+                (parts[0] === 172 && parts[1] >= 16 && parts[1] <= 31) ||
+                (parts[0] === 192 && parts[1] === 168) ||
+                (parts[0] === 100 && parts[1] >= 64 && parts[1] <= 127)
+            );
+        };
+        const clientCandidates = lines
+            .filter((line) => line.startsWith("a=candidate:") && !line.includes(".local"))
+            .filter((line) => isPublicIPv4(line.split(" ")[4] ?? ""));
+        const socket = webRtcClient.websocket as { forwardedFor?: string; remoteAddress?: string };
+        const forwarded = socket.forwardedFor?.split(",")[0]?.trim();
+        const remote = socket.remoteAddress?.replace(/^::ffff:/, "");
+        const browserIp = [forwarded, remote].find((value): value is string => !!value && isPublicIPv4(value));
+        const remoteCandidates = [
+            ...clientCandidates,
+            ...(clientCandidates.length === 0 && browserIp
+                ? [`a=candidate:9000 1 udp 2130706431 ${browserIp} 9 typ srflx raddr 0.0.0.0 rport 0`]
+                : []),
+        ];
         const extensions = new Map(
             lines.flatMap((line) => {
                 const match = /^a=extmap:(\d+)(?:\/\w+)? (\S+)/.exec(line);
@@ -296,6 +332,7 @@ export class PionMediaServer implements SignalingDelegate {
             `a=fingerprint:${attribute("fingerprint")}`,
             "a=setup:active",
             "a=rtcp-mux",
+            ...remoteCandidates,
         ];
 
         const offer = [
@@ -331,10 +368,13 @@ export class PionMediaServer implements SignalingDelegate {
         const answer = await this.ipc.request({ type: "offer", clientId: client.uniqueId, sdp: offer });
         const answerLines = (answer.sdp ?? "").split(/\r?\n/);
         const answerAttribute = (name: string) => answerLines.find((line) => line.startsWith(`a=${name}:`))?.slice(name.length + 3);
-        const candidate = answerAttribute("candidate")?.split(" ");
+        const candidateLines = answerLines.filter((line) => line.startsWith("a=candidate:"));
+        const candidateLine = candidateLines.find((line) => / typ relay(?: |$)/.test(line)) ?? candidateLines[0];
+        const candidate = candidateLine?.slice("a=candidate:".length).split(" ");
         const fingerprint = answerAttribute("fingerprint");
         if (!candidate || !fingerprint) throw new Error("SFU answer has no candidate or fingerprint");
-        const [, , protocol, priority, address, port] = candidate;
+        const [, , protocol, priority, address, port, , candidateType] = candidate;
+        const candidateSuffix = candidateType === "relay" ? " raddr 0.0.0.0 rport 0" : "";
 
         return {
             sdp: [
@@ -345,7 +385,7 @@ export class PionMediaServer implements SignalingDelegate {
                 `a=ice-ufrag:${answerAttribute("ice-ufrag")}`,
                 `a=ice-pwd:${answerAttribute("ice-pwd")}`,
                 `a=fingerprint:${fingerprint}`,
-                `a=candidate:1 1 ${protocol.toUpperCase()} ${priority} ${address} ${port} typ host`,
+                `a=candidate:1 1 ${protocol.toUpperCase()} ${priority} ${address} ${port} typ ${candidateType ?? "host"}${candidateSuffix}`,
                 "",
             ].join("\n"),
             selectedVideoCodec: "H264",
@@ -365,6 +405,10 @@ export class PionMediaServer implements SignalingDelegate {
     };
 
     updateSDP() {}
+
+    updateTurnServers(servers: { urls: string[]; username: string; credential: string }[]) {
+        this.ipc.send({ type: "turn-servers", clientId: "server", servers });
+    }
 
     getClientsForRtcServer<T>(roomId: string) {
         return new Set([...(this.rooms.get(roomId)?.clients.values() ?? [])] as unknown as WebRtcClient<T>[]);
