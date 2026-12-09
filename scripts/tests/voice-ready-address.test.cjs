@@ -5,6 +5,8 @@ const vm = require("node:vm");
 const ts = require("typescript");
 const { publicAddress } = require("../../dist/webrtc/util/PublicIp");
 
+const resolve = async () => "203.0.113.10";
+
 function load(file, imports) {
     const module = { exports: {} };
     const source = ts.transpileModule(fs.readFileSync(file, "utf8"), {
@@ -63,7 +65,7 @@ async function readyFor({ configured, host }) {
                 ready = payload;
             },
             VoiceOPCodes: { READY: 2 },
-            publicAddress,
+            publicAddress: (configured, host) => publicAddress(configured, host, resolve),
         },
         "./Video": { subscribeToProducers: async () => {} },
         "./Speaking": { relaySpeaking: async () => {} },
@@ -75,20 +77,28 @@ async function readyFor({ configured, host }) {
     return ready.d;
 }
 
-test("READY sends the public host when the configured address is loopback", async () => {
-    assert.equal((await readyFor({ configured: "127.0.0.1", host: "ywcord.onrender.com" })).ip, "ywcord.onrender.com");
+test("READY sends the resolved public address when the configured address is loopback", async () => {
+    assert.equal((await readyFor({ configured: "127.0.0.1", host: "ywcord.onrender.com" })).ip, "203.0.113.10");
 });
 
 test("READY drops the port from the public host", async () => {
-    assert.equal((await readyFor({ configured: "127.0.0.1", host: "ywcord.onrender.com:443" })).ip, "ywcord.onrender.com");
+    assert.equal((await readyFor({ configured: "127.0.0.1", host: "ywcord.onrender.com:443" })).ip, "203.0.113.10");
 });
 
 test("READY keeps a configured public address", async () => {
     assert.equal((await readyFor({ configured: "203.0.113.10", host: "ywcord.onrender.com" })).ip, "203.0.113.10");
 });
 
+test("READY rejects a private configured address", async () => {
+    assert.equal((await readyFor({ configured: "10.0.0.5", host: "ywcord.onrender.com" })).ip, "203.0.113.10");
+});
+
 test("READY keeps loopback for a local host", async () => {
     assert.equal((await readyFor({ configured: "127.0.0.1", host: "localhost:3001" })).ip, "127.0.0.1");
     assert.equal((await readyFor({ configured: "127.0.0.1", host: "[::1]:3001" })).ip, "127.0.0.1");
     assert.equal((await readyFor({ configured: "127.0.0.1", host: undefined })).ip, "127.0.0.1");
+});
+
+test("READY rejects a private host", async () => {
+    assert.equal((await readyFor({ configured: "127.0.0.1", host: "192.168.1.5" })).ip, "127.0.0.1");
 });

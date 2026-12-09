@@ -185,7 +185,7 @@ export async function onIdentify(this: WebRtcWebSocket, data: VoicePayload) {
                 "xsalsa20_poly1305_suffix",
                 "xsalsa20_poly1305",
             ],
-            ip: publicAddress(mediaServer.ip, this.host),
+            ip: await publicAddress(mediaServer.ip, this.host),
             experiments: [],
             streams: streams?.map((x) => ({
                 ...x,

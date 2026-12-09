@@ -58,6 +58,7 @@ async function connect(stored = { guild_id: "guild", channel_id: "lobby" }) {
             mediaServer: { join: async () => client, port: 1, ip: "127.0.0.1" },
             Send: async () => {},
             VoiceOPCodes: { READY: 2 },
+            publicAddress: (configured) => configured,
         },
         "./Video": { subscribeToProducers: async () => {} },
         "./Speaking": { relaySpeaking: async () => {} },
