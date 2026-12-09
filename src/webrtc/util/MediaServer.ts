@@ -27,7 +27,7 @@ class NoConfiguredLibraryError implements Error {
 
 type TurnCredentials = { urls: string[]; username: string; credential: string };
 type IceServerEntry = { urls?: string[] | string; username?: string; credential?: string };
-type XirsysTurnResponse = { s?: string; v?: { iceServers?: IceServerEntry | IceServerEntry[] } };
+type XirsysTurnResponse = { s?: string; v?: unknown };
 
 function selectTurnUrls(urls: string[]): string[] {
     const rank = (url: string) => {
@@ -55,6 +55,16 @@ function firstTurnServer(entries: IceServerEntry[]): TurnCredentials | null {
     const turnUrls = selectTurnUrls(urls);
     if (turnUrls.length === 0) return null;
     return { urls: turnUrls, username: server.username, credential: server.credential };
+}
+
+function xirsysErrorReason(payload: XirsysTurnResponse): string {
+    const value = payload.v;
+    if (typeof value === "string") return value.replace(/\s+/g, " ").slice(0, 300);
+    if (value && typeof value === "object") {
+        const text = JSON.stringify(value);
+        if (text && text !== "{}") return text.slice(0, 300);
+    }
+    return "";
 }
 
 async function cloudflareTurnCredentials(): Promise<TurnCredentials | null> {
@@ -101,13 +111,24 @@ async function xirsysTurnCredentials(): Promise<TurnCredentials | null> {
             method: "PUT",
             headers: {
                 authorization: `Basic ${Buffer.from(`${ident}:${secret}`).toString("base64")}`,
+                "content-type": "application/json",
             },
+            body: "{}",
             signal: controller.signal,
         });
-        if (!response.ok) throw new Error(`Xirsys TURN returned HTTP ${response.status}`);
-        const payload = (await response.json()) as XirsysTurnResponse;
-        if (payload.s && payload.s !== "ok") throw new Error(`Xirsys TURN returned ${payload.s}`);
-        const raw = payload.v?.iceServers;
+        const body = await response.text();
+        let payload: XirsysTurnResponse;
+        try {
+            payload = JSON.parse(body) as XirsysTurnResponse;
+        } catch {
+            throw new Error(`Xirsys TURN returned HTTP ${response.status} with a non-JSON body: ${body.slice(0, 200).replace(/\s+/g, " ")}`);
+        }
+        const reason = xirsysErrorReason(payload);
+        const detail = reason ? `: ${reason}` : "";
+        if (!response.ok) throw new Error(`Xirsys TURN returned HTTP ${response.status}${detail}`);
+        if (payload.s && payload.s !== "ok") throw new Error(`Xirsys TURN failed for channel "${channel}" (HTTP ${response.status})${detail || ": no reason given"}`);
+        const value = payload.v;
+        const raw = (value as { iceServers?: IceServerEntry | IceServerEntry[] } | undefined)?.iceServers;
         const entries = Array.isArray(raw) ? raw : raw ? [raw] : [];
         const turn = firstTurnServer(entries);
         if (!turn) throw new Error("Xirsys TURN returned no TURN server");
