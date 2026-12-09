@@ -61,8 +61,8 @@ function xirsysErrorReason(payload: XirsysTurnResponse): string {
     const value = payload.v;
     if (typeof value === "string") return value.replace(/\s+/g, " ").slice(0, 300);
     if (value && typeof value === "object") {
-        const text = JSON.stringify(value);
-        if (text && text !== "{}") return text.slice(0, 300);
+        const message = (value as { message?: unknown }).message;
+        if (typeof message === "string") return message.replace(/\s+/g, " ").slice(0, 300);
     }
     return "";
 }
@@ -123,10 +123,10 @@ async function xirsysTurnCredentials(): Promise<TurnCredentials | null> {
         } catch {
             throw new Error(`Xirsys TURN returned HTTP ${response.status} with a non-JSON body: ${body.slice(0, 200).replace(/\s+/g, " ")}`);
         }
-        const reason = xirsysErrorReason(payload);
-        const detail = reason ? `: ${reason}` : "";
-        if (!response.ok) throw new Error(`Xirsys TURN returned HTTP ${response.status}${detail}`);
-        if (payload.s && payload.s !== "ok") throw new Error(`Xirsys TURN failed for channel "${channel}" (HTTP ${response.status})${detail || ": no reason given"}`);
+        if (!response.ok || (payload.s && payload.s !== "ok")) {
+            const reason = xirsysErrorReason(payload);
+            throw new Error(`Xirsys TURN failed for channel "${channel}" (HTTP ${response.status})${reason ? `: ${reason}` : ": no reason given"}`);
+        }
         const value = payload.v;
         const raw = (value as { iceServers?: IceServerEntry | IceServerEntry[] } | undefined)?.iceServers;
         const entries = Array.isArray(raw) ? raw : raw ? [raw] : [];
@@ -196,7 +196,8 @@ export const loadWebRtcLibrary = async () => {
         console.log(`[WebRTC] ${green(`Succesfully loaded ${selectedWrtcLibrary}`)}`);
         return Promise.resolve();
     } catch (error) {
-        console.log(`[WebRTC] ${red(`Failed to import ${selectedWrtcLibrary}: ${error instanceof NoConfiguredLibraryError ? error.message : (error as Error).message}`)}`);
+        const target = selectedWrtcLibrary ?? "built-in pion SFU";
+        console.log(`[WebRTC] ${red(`Failed to start voice with ${target}: ${error instanceof NoConfiguredLibraryError ? error.message : (error as Error).message}`)}`);
 
         return Promise.reject();
     }
