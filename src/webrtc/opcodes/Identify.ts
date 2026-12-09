@@ -3,7 +3,7 @@ import { Channel, GoLiveStreams, Guild, Member, Recipient, StreamSession, User, 
 import { CLOSECODES } from "@spacebar/gateway";
 import { ChannelType, validateSchema, VoiceIdentifySchema } from "@spacebar/schemas";
 import { FederatedVoice, getPermission, listenEvent } from "@spacebar/util";
-import { generateSsrc, mediaServer, Send, VoiceModeration, VoiceOPCodes, VoicePayload, WebRtcWebSocket } from "@spacebar/webrtc";
+import { generateSsrc, mediaServer, publicAddress, Send, VoiceModeration, VoiceOPCodes, VoicePayload, WebRtcWebSocket } from "@spacebar/webrtc";
 import { SSRCs } from "@spacebarchat/spacebar-webrtc-types";
 import { subscribeToProducers } from "./Video";
 import { relaySpeaking } from "./Speaking";
@@ -185,7 +185,7 @@ export async function onIdentify(this: WebRtcWebSocket, data: VoicePayload) {
                 "xsalsa20_poly1305_suffix",
                 "xsalsa20_poly1305",
             ],
-            ip: mediaServer.ip,
+            ip: publicAddress(mediaServer.ip, this.host),
             experiments: [],
             streams: streams?.map((x) => ({
                 ...x,

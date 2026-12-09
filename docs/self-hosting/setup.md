@@ -95,7 +95,7 @@ TLS_CERT=/etc/ssl/meowcord.pem TLS_KEY=/etc/ssl/meowcord.key HTTPS_PORT=443 bun 
 
 ## Voice
 
-Clients send media straight to `WRTC_PUBLIC_IP:WRTC_PORT` over UDP, so a client whose network blocks outgoing UDP can't join calls on your instance. The TURN relay only carries calls in servers on other instances. Leave `THREADS` unset. When the SFU restarts, clients in running calls reconnect.
+Clients send media straight to `WRTC_PUBLIC_IP:WRTC_PORT` over UDP, so a client whose network blocks outgoing UDP can't join calls on your instance. The TURN relay only carries calls in servers on other instances. Leave `THREADS` unset. When the SFU restarts, clients in running calls reconnect. When `WRTC_PUBLIC_IP` is unset or loopback, the voice READY message uses the host name the client connected with, so a remote client never receives `127.0.0.1`. Set `WRTC_PUBLIC_IP` when clients must reach the SFU directly.
 
 ## Local trial
 
