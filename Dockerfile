@@ -34,7 +34,7 @@ COPY client client
 RUN VENCORD_DIR=/tmp/vencord bun scripts/vencord.js && rm -rf /tmp/vencord
 COPY tsconfig.json ./
 COPY src src
-COPY scripts/default-avatars.js scripts/dist-tsconfig.json scripts/
+COPY scripts/default-avatars.js scripts/dist-tsconfig.json scripts/build-sfu.mjs scripts/
 COPY assets/icon.png assets/icon.png
 COPY assets/public/branding assets/public/branding
 RUN bun run build:src
