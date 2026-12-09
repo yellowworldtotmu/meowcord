@@ -11,6 +11,8 @@ const MAX_QUEUED_MESSAGES = 32;
 export async function Connection(this: WS.Server, socket: WebRtcWebSocket, request: IncomingMessage) {
     try {
         socket.remoteAddress = request.socket.remoteAddress;
+        const forwarded = request.headers["x-forwarded-for"];
+        socket.forwardedFor = Array.isArray(forwarded) ? forwarded.join(",") : forwarded;
         socket.on("error", (error) => console.error("[WebRTC]", error));
         socket.on("close", onClose.bind(socket));
         socket.on("message", (buffer: Buffer, isBinary: boolean) => {

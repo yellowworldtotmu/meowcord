@@ -3,6 +3,7 @@ import type { WebRtcClient } from "@spacebarchat/spacebar-webrtc-types";
 
 export interface WebRtcWebSocket extends WebSocket {
     remoteAddress?: string;
+    forwardedFor?: string;
     authenticationTimeout?: NodeJS.Timeout;
     commandWindow?: { start: number; count: number };
     type: "guild-voice" | "dm-voice" | "stream";
