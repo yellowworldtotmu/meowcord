@@ -14,6 +14,7 @@ import (
 	"time"
 
 	"github.com/pion/rtcp"
+	"github.com/pion/webrtc/v4"
 )
 
 type IpcConnection struct {
@@ -31,16 +32,17 @@ type IpcMessage struct {
 }
 
 type SignalMessage struct {
-	Type        string `json:"type"`
-	ClientID    string `json:"clientId"`
-	SDP         string `json:"sdp,omitempty"`
-	TrackType   string `json:"trackType,omitempty"` // "audio" | "video"
-	PublisherID string `json:"publisherId,omitempty"`
-	SSRC        uint32 `json:"ssrc,omitempty"`
-	BlockAudio  bool   `json:"blockAudio,omitempty"`
-	BlockVideo  bool   `json:"blockVideo,omitempty"`
-	Deaf        bool   `json:"deaf,omitempty"`
-	Remote      string `json:"remote,omitempty"`
+	Type        string             `json:"type"`
+	ClientID    string             `json:"clientId"`
+	SDP         string             `json:"sdp,omitempty"`
+	TrackType   string             `json:"trackType,omitempty"` // "audio" | "video"
+	PublisherID string             `json:"publisherId,omitempty"`
+	SSRC        uint32             `json:"ssrc,omitempty"`
+	BlockAudio  bool               `json:"blockAudio,omitempty"`
+	BlockVideo  bool               `json:"blockVideo,omitempty"`
+	Deaf        bool               `json:"deaf,omitempty"`
+	Remote      string             `json:"remote,omitempty"`
+	Servers     []webrtc.ICEServer `json:"servers,omitempty"`
 }
 
 func getListener(path string) (net.Listener, error) {
@@ -164,6 +166,12 @@ func (ipcConn *IpcConnection) processMessage(ctx context.Context, ipcMsg IpcMess
 	}
 
 	log.Printf("id=%s client=%s type=%s", requestID, clientID, msg.Type)
+
+	if msg.Type == "turn-servers" {
+		setTurnClientServers(msg.Servers)
+		log.Printf("TURN client refreshed with %d relay URL(s)", len(msg.Servers))
+		return
+	}
 
 	var handleErr error
 
