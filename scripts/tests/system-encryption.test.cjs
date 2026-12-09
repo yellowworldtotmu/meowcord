@@ -22,6 +22,7 @@ const load = (file, imports) => {
             exports: module.exports,
             require: (name) => imports[name] ?? require(name),
             process,
+            console,
             Buffer,
             crypto: crypto.webcrypto,
             TextEncoder,
@@ -66,11 +67,18 @@ async function harness() {
         exists: async ({ where }) => identities.has(where.user_id),
         findOne: async ({ where }) => identities.get(where.user_id),
         insert: async (value) => identities.set(value.user_id, value),
+        update: async (where, value) => {
+            const identity = identities.get(where.user_id);
+            if (identity) Object.assign(identity, value);
+        },
     };
     const deviceRepo = {
         exists: async ({ where }) => [...devices.values()].some((d) => d.user_id === where.user_id),
         findOne: async ({ where }) => devices.get(where.id),
         insert: async (value) => devices.set(value.id, value),
+        update: async (where, value) => {
+            for (const device of devices.values()) if (device.user_id === where.user_id) Object.assign(device, value);
+        },
     };
     const entities = {
         E2eeIdentity: identityRepo,
@@ -198,6 +206,27 @@ test("sender keys survive module restart and never silently reset missing, chang
         await assert.rejects(h.source().ensureSystemSender(h.sender), /unavailable/);
         assert.equal(fs.existsSync(path.join(h.dir, `${h.sender.id}.key`)), false);
     } finally {
+        h.cleanup();
+    }
+});
+test("E2EE_SYSTEM_KEY_SEED keeps the sender stable and rotates a changed seed", async () => {
+    const h = await harness();
+    const original = process.env.E2EE_SYSTEM_KEY_SEED;
+    try {
+        process.env.E2EE_SYSTEM_KEY_SEED = crypto.randomBytes(32).toString("base64");
+        const first = await h.helper.ensureSystemSender(h.sender);
+        const second = await h.source().ensureSystemSender(h.sender);
+        assert.equal(first.deviceId, second.deviceId);
+        assert.equal(first.identityPublic, second.identityPublic);
+        assert.equal(fs.existsSync(path.join(h.dir, `${h.sender.id}.key`)), false);
+        process.env.E2EE_SYSTEM_KEY_SEED = crypto.randomBytes(32).toString("base64");
+        const rotated = await h.source().ensureSystemSender(h.sender);
+        assert.notEqual(rotated.deviceId, first.deviceId);
+        assert.equal(h.devices.get(first.deviceId).status, "revoked");
+        assert.equal(h.identities.get(h.sender.id).public_key, rotated.identityPublic);
+    } finally {
+        if (original === undefined) delete process.env.E2EE_SYSTEM_KEY_SEED;
+        else process.env.E2EE_SYSTEM_KEY_SEED = original;
         h.cleanup();
     }
 });

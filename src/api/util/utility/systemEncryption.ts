@@ -15,6 +15,19 @@ const suite = new CipherSuite({
 const senderFlights = new Map<string, Promise<ManagedSender>>();
 const directory = () => process.env.E2EE_SYSTEM_KEY_DIR || path.join(path.dirname(path.resolve(process.env.CONFIG_PATH || "config.json")), ".e2ee-system");
 const keyUnavailable = () => new Error("System sender encryption keys are unavailable; restore the instance key files");
+// a host without a persistent disk keeps the seed in the environment instead of a file
+const seedFromEnvironment = () => {
+    const value = process.env.E2EE_SYSTEM_KEY_SEED?.trim();
+    if (!value) return null;
+    const hex = /^[0-9a-fA-F]{64}$/.test(value);
+    const seed = hex ? Buffer.from(value, "hex") : Buffer.from(value, "base64");
+    const normalized = seed.toString("base64").replace(/=+$/, "");
+    if (seed.length !== 32 || (!hex && normalized !== value.replace(/=+$/, "").replace(/-/g, "+").replace(/_/g, "/"))) {
+        seed.fill(0);
+        throw keyUnavailable();
+    }
+    return seed;
+};
 
 export class SystemRecipientNotReady extends Error {
     constructor() {
@@ -90,7 +103,7 @@ const readSeed = async (filename: string) => {
         await file.close();
     }
 };
-const loadSeed = async (userId: string) => {
+const loadSeedFile = async (userId: string) => {
     const filename = path.join(directory(), `${userId}.key`);
     try {
         const folder = await fs.lstat(directory());
@@ -130,10 +143,19 @@ const loadSeed = async (userId: string) => {
         await fs.unlink(temporary).catch(() => undefined);
     }
 };
+export const loadSystemSeed = async (userId: string) => {
+    const master = seedFromEnvironment();
+    if (!master) return loadSeedFile(userId);
+    try {
+        return Buffer.from(hkdfSync("sha256", master, Buffer.alloc(32), `fosscord-e2ee/v1/system-sender-seed/${userId}`, 32));
+    } finally {
+        master.fill(0);
+    }
+};
 
 const registerSender = async (sender: User): Promise<ManagedSender> => {
     if (!/^\d{1,20}$/.test(sender.id) || !["official", "appeals"].includes(sender.username) || !(BigInt(sender.flags ?? 0) & UserFlags.FLAGS.SYSTEM)) throw keyUnavailable();
-    const seed = await loadSeed(sender.id);
+    const seed = await loadSystemSeed(sender.id);
     const identity = privateKey(seed, "identity", "Ed25519");
     const signing = privateKey(seed, "device", "Ed25519");
     const prekey = privateKey(seed, "prekey", "X25519");
@@ -149,8 +171,15 @@ const registerSender = async (sender: User): Promise<ManagedSender> => {
         const identities = manager.getRepository(E2eeIdentity);
         const devices = manager.getRepository(E2eeDevice);
         const known = await identities.findOne({ where: { user_id: sender.id } });
-        if (known && known.public_key !== identityPublic) throw keyUnavailable();
-        if (!known)
+        if (known && known.public_key !== identityPublic) {
+            // the seed changed and the old private key is gone, so the old identity cannot sign a rotation
+            if (!process.env.E2EE_SYSTEM_KEY_SEED?.trim()) throw keyUnavailable();
+            console.warn(`[E2EE] Rotating the ${sender.username} sender identity because E2EE_SYSTEM_KEY_SEED changed; older official messages stay unreadable`);
+            await identities.update({ user_id: sender.id }, { public_key: identityPublic, previous_key: null, rotation_signature: null });
+            await devices.update({ user_id: sender.id }, { status: "revoked", revoked_at: new Date() });
+        }
+        if (!known) {
+            await devices.update({ user_id: sender.id }, { status: "revoked", revoked_at: new Date() });
             await identities.insert({
                 user_id: sender.id,
                 public_key: identityPublic,
@@ -158,6 +187,7 @@ const registerSender = async (sender: User): Promise<ManagedSender> => {
                 rotation_signature: null,
                 created_at: new Date(),
             });
+        }
         const device = await devices.findOne({ where: { id: deviceId } });
         if (device && (device.user_id !== sender.id || device.status !== "active" || device.signing_key !== signingPublic || device.prekey_public !== prekeyPublic))
             throw keyUnavailable();
@@ -311,7 +341,7 @@ export const encryptSystemFiles = (files: Pick<Express.Multer.File, "fieldname" 
 
 export async function sealSystemSpool(sender: User, announcementId: string, value: string): Promise<Buffer> {
     await ensureSystemSender(sender);
-    const seed = await loadSeed(sender.id);
+    const seed = await loadSystemSeed(sender.id);
     const key = Buffer.from(hkdfSync("sha256", seed, Buffer.alloc(32), "fosscord-e2ee/v1/announcement-spool", 32));
     seed.fill(0);
     try {
@@ -324,7 +354,7 @@ export async function sealSystemSpool(sender: User, announcementId: string, valu
     }
 }
 export async function openSystemSpool(sender: User, announcementId: string, value: Buffer): Promise<string> {
-    const seed = await loadSeed(sender.id);
+    const seed = await loadSystemSeed(sender.id);
     const key = Buffer.from(hkdfSync("sha256", seed, Buffer.alloc(32), "fosscord-e2ee/v1/announcement-spool", 32));
     seed.fill(0);
     try {

@@ -15,8 +15,9 @@ Deleting an announcement cancels its queued deliveries, removes the messages alr
 | Variable | Default | Holds |
 | --- | --- | --- |
 | `E2EE_SYSTEM_KEY_DIR` | `.e2ee-system` next to `CONFIG_PATH` | The official account's private key seed. The Official inbox uses it too. |
+| `E2EE_SYSTEM_KEY_SEED` | unset | 32 bytes as hex or base64. Derives the official account's key seed, so it survives redeploys on hosts without a persistent disk. When set, the server ignores `E2EE_SYSTEM_KEY_DIR`. |
 | `ANNOUNCEMENT_SPOOL_DIR` | `.announcement-spool` next to `CONFIG_PATH` | The encrypted attachments of each announcement, sealed under a key derived from that seed. |
 
-The server creates both directories with mode 700 and their files with mode 600, and refuses looser permissions or a symlink. Docker keeps both in the `state` volume.
+The server creates both directories with mode 700 and their files with mode 600, and refuses looser permissions or a symlink. Docker keeps both in the `state` volume. On a host without a persistent disk, set `E2EE_SYSTEM_KEY_SEED` and keep it. If the seed changes, the server rotates the official identity and revokes its old devices, so older official messages stay unreadable.
 
 Back up and restore the database and both directories together, as [setup.md](../self-hosting/setup.md#data-and-backups) describes. Losing the seed makes the stored attachments unreadable, and the server refuses to create a new seed while the official account has encryption keys, so restore the original file. Don't delete the spool file of an announcement that still has queued recipients, because the server then marks those deliveries as failed instead of sending text only.

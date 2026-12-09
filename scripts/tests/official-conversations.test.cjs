@@ -22,6 +22,7 @@ const load = (file, imports) => {
             exports: module.exports,
             require: (name) => imports[name] ?? require(name),
             process,
+            console,
             Buffer,
             crypto: crypto.webcrypto,
             TextEncoder,
@@ -58,11 +59,18 @@ async function harness() {
         exists: async ({ where }) => identities.has(where.user_id),
         findOne: async ({ where }) => identities.get(where.user_id),
         insert: async (value) => identities.set(value.user_id, value),
+        update: async (where, value) => {
+            const identity = identities.get(where.user_id);
+            if (identity) Object.assign(identity, value);
+        },
     };
     const deviceRepo = {
         exists: async ({ where }) => [...devices.values()].some((d) => d.user_id === where.user_id),
         findOne: async ({ where }) => devices.get(where.id),
         insert: async (value) => devices.set(value.id, value),
+        update: async (where, value) => {
+            for (const device of devices.values()) if (device.user_id === where.user_id) Object.assign(device, value);
+        },
     };
     const entities = {
         E2eeIdentity: identityRepo,
@@ -206,6 +214,10 @@ async function conversations() {
             ensureSystemSender: async (sender) => {
                 counts.managed++;
                 return h.helper.ensureSystemSender(sender);
+            },
+            loadSystemSeed: async (userId) => {
+                counts.prekeyReads++;
+                return h.helper.loadSystemSeed(userId);
             },
         },
         "node:fs": {

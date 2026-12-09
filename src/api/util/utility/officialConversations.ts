@@ -1,12 +1,10 @@
-import { constants, promises as fs } from "node:fs";
-import path from "node:path";
 import { createDecipheriv, createPrivateKey, createPublicKey, hkdfSync } from "node:crypto";
 import { Aes256Gcm, CipherSuite, DhkemX25519HkdfSha256, HkdfSha256 } from "@hpke/core";
 import { Channel, E2eeDevice, E2eeIdentity, Message, Recipient } from "@spacebar/database";
 import { ChannelType } from "@spacebar/schemas";
 import { decodeKey, e2eeDeviceId, e2eeDeviceMessage, e2eeLimits, e2eeRotationMessage, verifyEd25519 } from "./e2ee";
 import { getSystemAccount } from "./systemAccounts";
-import { ensureSystemSender } from "./systemEncryption";
+import { ensureSystemSender, loadSystemSeed } from "./systemEncryption";
 
 const suite = new CipherSuite({
     kem: new DhkemX25519HkdfSha256(),
@@ -28,16 +26,9 @@ export interface OfficialMessagePayload {
 }
 
 async function officialPrekey(userId: string, expectedPublic: string) {
-    const directory = process.env.E2EE_SYSTEM_KEY_DIR || path.join(path.dirname(path.resolve(process.env.CONFIG_PATH || "config.json")), ".e2ee-system");
-    const file = await fs.open(path.join(directory, `${userId}.key`), constants.O_RDONLY | constants.O_NOFOLLOW | constants.O_NONBLOCK);
-    let seed: Buffer | null = null;
+    const seed = await loadSystemSeed(userId);
     let secret: Buffer | null = null;
     try {
-        const stat = await file.stat();
-        if (!stat.isFile() || (stat.mode & 0o077) !== 0 || stat.size > 128) throw unavailable();
-        const value = (await file.readFile("utf8")).trim();
-        seed = Buffer.from(value, "base64url");
-        if (seed.length !== 32 || seed.toString("base64url") !== value) throw unavailable();
         secret = Buffer.from(hkdfSync("sha256", seed, Buffer.alloc(32), "fosscord-e2ee/v1/system-sender/prekey", 32));
         const key = createPrivateKey({
             key: Buffer.concat([Buffer.from("302e020100300506032b656e04220420", "hex"), secret]),
@@ -47,9 +38,8 @@ async function officialPrekey(userId: string, expectedPublic: string) {
         if (createPublicKey(key).export({ format: "jwk" }).x !== expectedPublic) throw unavailable();
         return await suite.kem.deserializePrivateKey(secret);
     } finally {
-        seed?.fill(0);
+        seed.fill(0);
         secret?.fill(0);
-        await file.close();
     }
 }
 
