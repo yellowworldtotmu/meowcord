@@ -127,6 +127,7 @@ fs.writeFileSync(
 );
 for (const [name, file] of Object.entries(PAGES)) fs.copyFileSync(path.join(ASSETS, "public", file), path.join(hidden, "pages", `${name}.html`));
 fs.copyFileSync(path.join(ASSETS, "icon.png"), path.join(hidden, "icon.png"));
+fs.copyFileSync(path.join(ASSETS, "logo.png"), path.join(hidden, "logo.png"));
 placeTree(path.join(ASSETS, "badge-icons"), "_meowcord/badge-icons");
 const capWidget = path.dirname(require.resolve("@cap.js/widget"));
 const capWasm = path.resolve(path.dirname(require.resolve("@cap.js/wasm")), "../browser");

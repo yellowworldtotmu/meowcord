@@ -20,8 +20,7 @@ const expiryTime = 1000 * 60 * 5; // 5 minutes
 const jsonDataCache = new Map<string, { data: Promise<string>; expiry: Date }>();
 
 const assetsPath = path.join(__dirname, "..", "..", "..", "..", "..", "assets");
-const whiteLogo = "data:image/png;base64," + Buffer.from(fs.readFileSync(path.join(assetsPath, "icon_white.png"))).toString("base64");
-const blueLogo = "data:image/png;base64," + Buffer.from(fs.readFileSync(path.join(assetsPath, "icon.png"))).toString("base64");
+const brandLogo = "data:image/png;base64," + Buffer.from(fs.readFileSync(path.join(assetsPath, "icon_white.png"))).toString("base64");
 
 router.get(
     "/",
@@ -56,7 +55,7 @@ router.get(
     },
 );
 
-async function getWidgetJsonData(guild_id: string, useWhiteLogo: boolean = true) {
+async function getWidgetJsonData(guild_id: string) {
     const guild = await Guild.findOneOrFail({
         where: { id: guild_id },
         select: {
@@ -77,7 +76,7 @@ async function getWidgetJsonData(guild_id: string, useWhiteLogo: boolean = true)
         label: instanceName(),
         message: `${online} online`,
         color: "#0185ff",
-        logoBase64: useWhiteLogo ? whiteLogo : blueLogo,
+        logoBase64: brandLogo,
     });
 }
 

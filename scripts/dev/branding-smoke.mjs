@@ -30,7 +30,7 @@ try {
     assert.equal(await p.locator('link[rel="icon"]').getAttribute("href"), "/favicon.svg");
     let favicon = await p.request.get(origin + "/favicon.svg");
     assert.equal(favicon.status(), 200);
-    assert.equal(await favicon.text(), fs.readFileSync(path.join(root, "assets/public/branding/favicon.svg"), "utf8"));
+    assert.deepEqual(Buffer.from(await favicon.body()), fs.readFileSync(path.join(root, "assets/icon.png")));
     for (const size of [180, 192, 512]) {
         const r = await p.request.get(`${origin}/assets/pwa/icon-${size}.png`);
         assert.equal(r.status(), 200);

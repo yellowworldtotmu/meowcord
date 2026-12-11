@@ -144,8 +144,8 @@ const shortHash = async (value: string) =>
         .slice(0, 8);
 
 const brandImageUrls = async (settings: InstanceSettings) => ({
-    icon: settings.iconUrl ? `/static/logo.png?v=${await shortHash(JSON.stringify({ url: settings.iconUrl }))}` : null,
-    logo: settings.logoUrl ? `/static/wordmark?v=${await shortHash(JSON.stringify({ url: settings.logoUrl }))}` : null,
+    icon: settings.iconUrl ? `/static/logo.png?v=${await shortHash(JSON.stringify({ url: settings.iconUrl }))}` : "/static/logo.png",
+    logo: settings.logoUrl ? `/static/wordmark?v=${await shortHash(JSON.stringify({ url: settings.logoUrl }))}` : "/static/wordmark",
 });
 
 const appIconUrl = async (settings: InstanceSettings, size: number) => `/assets/pwa/icon-${size}.png?v=${await shortHash(settings.iconUrl ?? "default")}`;
@@ -236,7 +236,7 @@ const appIcon = async (env: RouterEnv, url: URL, settings: InstanceSettings, siz
         const image = env.IMAGES.input(source.body as ReadableStream<Uint8Array>).transform({ width: inner, height: inner, fit: "contain" });
         const padded = custom ? image.transform({ width: size, height: size, fit: "pad", background: APP_THEME_COLOR }) : image;
         const result = await padded.output({ format: "image/png" });
-        return new Response(result.image(), { headers: { "Content-Type": "image/png", "Cache-Control": "public, max-age=21600" } });
+        return new Response(result.image(), { headers: { "Content-Type": "image/png", "Cache-Control": "public, max-age=300" } });
     } catch (error) {
         console.warn(`[router] app icon render failed: ${error instanceof Error ? error.message : error}`);
         return fallback();
@@ -251,6 +251,8 @@ export const handleClient = async (request: Request, env: RouterEnv): Promise<Re
 
     if (["/assets/favicon.ico", "/favicon.ico", "/assets/favicon.svg", "/favicon.svg"].includes(path)) {
         if (settings.iconUrl) return new Response(null, { status: 302, headers: { Location: settings.iconUrl, ...NO_CACHE } });
+        const icon = await asset(env, "/_meowcord/icon.png", url);
+        if (icon.ok) return new Response(icon.body, { headers: { "Content-Type": "image/png", ...NO_CACHE } });
         const favicon = await asset(env, "/assets/branding/favicon.svg", url);
         return new Response(favicon.body, { headers: { "Content-Type": "image/svg+xml", ...NO_CACHE } });
     }
@@ -259,13 +261,15 @@ export const handleClient = async (request: Request, env: RouterEnv): Promise<Re
     const pwa = /^\/assets\/pwa\/icon-(180|192|512)\.png$/.exec(path);
     if (pwa) return appIcon(env, url, settings, Number(pwa[1]));
     if (path === "/static/logo.png") {
-        if (settings.iconUrl) return new Response(null, { status: 302, headers: { Location: settings.iconUrl, "Cache-Control": "public, max-age=21600" } });
+        if (settings.iconUrl) return new Response(null, { status: 302, headers: { Location: settings.iconUrl, "Cache-Control": "public, max-age=300" } });
         const icon = await asset(env, "/_meowcord/icon.png", url);
-        return new Response(icon.body, { headers: { "Content-Type": "image/png", "Cache-Control": "public, max-age=21600" } });
+        return new Response(icon.body, { headers: { "Content-Type": "image/png", "Cache-Control": "public, max-age=300" } });
     }
     if (path === "/static/wordmark") {
-        if (settings.logoUrl) return new Response(null, { status: 302, headers: { Location: settings.logoUrl, "Cache-Control": "public, max-age=21600" } });
-        return new Response("not found", { status: 404 });
+        if (settings.logoUrl) return new Response(null, { status: 302, headers: { Location: settings.logoUrl, "Cache-Control": "public, max-age=300" } });
+        const logo = await asset(env, "/_meowcord/logo.png", url);
+        if (!logo.ok) return new Response("not found", { status: 404 });
+        return new Response(logo.body, { headers: { "Content-Type": "image/png", "Cache-Control": "public, max-age=300" } });
     }
 
     const file = /^\/assets\/([\w.-]+)$/.exec(path)?.[1];

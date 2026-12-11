@@ -33,9 +33,9 @@ export const resolveBrandImage = (value?: string | null): BrandImage | null => {
     return fs.statSync(file, { throwIfNoEntry: false })?.isFile() ? { file } : null;
 };
 
-export const instanceIcon = () => resolveBrandImage(Config.get().client.icon) ?? resolveBrandImage(Config.get().general.image);
+export const instanceIcon = () => resolveBrandImage(Config.get().client.icon) ?? resolveBrandImage(Config.get().general.image) ?? { file: DEFAULT_ICON_FILE };
 
-export const instanceLogo = () => resolveBrandImage(Config.get().client.logo);
+export const instanceLogo = () => resolveBrandImage(Config.get().client.logo) ?? resolveBrandImage("assets/logo.png");
 
 export const instanceName = () => Config.get().client.instanceName || Config.get().general.instanceName || DEFAULT_INSTANCE_NAME;
 
@@ -68,7 +68,7 @@ export const instanceIconTile = () => iconTileMarkup(brandImageUrls().icon);
 
 export const brandPage = (html: string) => brandPageMarkup(html, instanceName(), brandImageUrls().icon);
 
-export const sendBrandImage = (res: Response, image: BrandImage, cacheControl = "public, max-age=21600") => {
+export const sendBrandImage = (res: Response, image: BrandImage, cacheControl = "public, max-age=300") => {
     res.set("Cache-Control", cacheControl);
     if ("url" in image) return res.redirect(302, image.url);
     return res.sendFile(image.file, { cacheControl: false, dotfiles: "allow" });
