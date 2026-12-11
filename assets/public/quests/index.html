@@ -1,0 +1,604 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>__INSTANCE_NAME__ Quests</title>
+    <link rel="icon" href="/favicon.svg" />
+    <style>
+      * {
+        box-sizing: border-box;
+        scrollbar-width: thin;
+        scrollbar-color: color-mix(in oklab, currentColor 32%, transparent) transparent;
+      }
+      :root {
+        color-scheme: dark;
+        --bg: #111214;
+        --panel: #1a1b1e;
+        --panel-2: #202226;
+        --border: #2c2e33;
+        --text: #f2f3f5;
+        --muted: #a5a7ad;
+        --brand: #5865f2;
+        --brand-strong: #4752c4;
+        --ok: #23a55a;
+        --warn: #f0b232;
+        --danger: #f23f43;
+        font-family: "gg sans", "Noto Sans", "Helvetica Neue", Helvetica, Arial, sans-serif;
+      }
+      @media (prefers-color-scheme: light) {
+        :root {
+          color-scheme: light;
+          --bg: #f3f3f5;
+          --panel: #ffffff;
+          --panel-2: #f7f7f9;
+          --border: #e1e2e5;
+          --text: #2f3035;
+          --muted: #5c5d64;
+        }
+      }
+      body {
+        margin: 0;
+        background:
+          radial-gradient(circle at 12% -10%, color-mix(in oklab, var(--brand) 24%, transparent), transparent 38rem),
+          var(--bg);
+        color: var(--text);
+        line-height: 1.5;
+        font-size: 15px;
+        -webkit-font-smoothing: antialiased;
+        min-height: 100vh;
+      }
+      [hidden] {
+        display: none !important;
+      }
+      main {
+        width: min(1060px, 100%);
+        margin: 0 auto;
+        padding: 32px 20px 64px;
+        display: flex;
+        flex-direction: column;
+        gap: 24px;
+      }
+      header {
+        display: flex;
+        align-items: center;
+        gap: 14px;
+      }
+      .brand-icon {
+        width: 52px;
+        height: 52px;
+        flex: none;
+        border-radius: 16px;
+        object-fit: cover;
+      }
+      header .titles {
+        min-width: 0;
+      }
+      header h1 {
+        margin: 0;
+        font-size: clamp(22px, 4vw, 30px);
+        font-weight: 800;
+        letter-spacing: -0.02em;
+      }
+      header p {
+        margin: 2px 0 0;
+        color: var(--muted);
+        font-size: 14px;
+      }
+      header .app-link {
+        margin-left: auto;
+        flex: none;
+        padding: 9px 16px;
+        border-radius: 8px;
+        background: var(--brand);
+        color: #fff;
+        font-size: 14px;
+        font-weight: 600;
+        text-decoration: none;
+        transition: background-color 0.15s ease;
+      }
+      header .app-link:hover {
+        background: var(--brand-strong);
+      }
+      .intro {
+        padding: 20px 22px;
+        border: 1px solid var(--border);
+        border-radius: 12px;
+        background: linear-gradient(135deg, color-mix(in oklab, var(--brand) 18%, var(--panel)), var(--panel));
+      }
+      .intro h2 {
+        margin: 0 0 6px;
+        font-size: 20px;
+        font-weight: 800;
+      }
+      .intro p {
+        margin: 0;
+        color: var(--muted);
+        max-width: 74ch;
+      }
+      .tabs {
+        display: flex;
+        gap: 6px;
+        border-bottom: 1px solid var(--border);
+        padding-bottom: 0;
+      }
+      .tabs button {
+        appearance: none;
+        border: 0;
+        background: transparent;
+        color: var(--muted);
+        padding: 10px 14px;
+        font: inherit;
+        font-weight: 600;
+        cursor: pointer;
+        border-bottom: 2px solid transparent;
+      }
+      .tabs button[aria-selected="true"] {
+        color: var(--text);
+        border-bottom-color: var(--brand);
+      }
+      .grid {
+        display: grid;
+        gap: 16px;
+        grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      }
+      .quest {
+        display: flex;
+        flex-direction: column;
+        gap: 14px;
+        padding: 18px;
+        border: 1px solid var(--border);
+        border-radius: 12px;
+        background: var(--panel);
+        min-width: 0;
+      }
+      .quest-head {
+        display: flex;
+        align-items: flex-start;
+        gap: 13px;
+      }
+      .quest-icon {
+        width: 48px;
+        height: 48px;
+        flex: none;
+        border-radius: 12px;
+        background: var(--panel-2);
+        object-fit: contain;
+      }
+      .quest-title {
+        min-width: 0;
+      }
+      .quest-title h3 {
+        margin: 0;
+        font-size: 17px;
+        font-weight: 800;
+        overflow-wrap: anywhere;
+      }
+      .quest-title .task {
+        margin: 2px 0 0;
+        color: var(--muted);
+        font-size: 13px;
+        font-weight: 500;
+      }
+      .quest-desc {
+        margin: 0;
+        color: var(--muted);
+        font-size: 14px;
+        overflow-wrap: anywhere;
+      }
+      .progress-label {
+        display: flex;
+        justify-content: space-between;
+        gap: 10px;
+        color: var(--muted);
+        font-size: 12px;
+        font-weight: 600;
+        text-transform: uppercase;
+        letter-spacing: 0.04em;
+      }
+      .bar {
+        height: 8px;
+        margin-top: 6px;
+        border-radius: 999px;
+        background: var(--panel-2);
+        border: 1px solid var(--border);
+        overflow: hidden;
+      }
+      .bar span {
+        display: block;
+        height: 100%;
+        border-radius: inherit;
+        background: linear-gradient(90deg, var(--brand), #8b5cf6);
+        transition: width 0.25s ease;
+      }
+      .reward {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        padding: 10px 12px;
+        border-radius: 9px;
+        background: var(--panel-2);
+        border: 1px solid var(--border);
+        font-size: 13px;
+      }
+      .reward img {
+        width: 26px;
+        height: 26px;
+        flex: none;
+        object-fit: contain;
+      }
+      .reward .label {
+        color: var(--muted);
+      }
+      .reward strong {
+        font-weight: 700;
+      }
+      .quest-foot {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        margin-top: auto;
+      }
+      .ends {
+        color: var(--muted);
+        font-size: 12px;
+      }
+      .btn {
+        appearance: none;
+        border: 1px solid var(--border);
+        background: var(--panel-2);
+        color: var(--text);
+        padding: 9px 14px;
+        border-radius: 8px;
+        font: inherit;
+        font-size: 14px;
+        font-weight: 600;
+        cursor: pointer;
+        white-space: nowrap;
+      }
+      .btn:hover:not(:disabled) {
+        filter: brightness(1.08);
+      }
+      .btn:disabled {
+        opacity: 0.62;
+        cursor: default;
+      }
+      .btn.primary {
+        margin-left: auto;
+        border-color: transparent;
+        background: var(--brand);
+        color: #fff;
+      }
+      .btn.primary:hover:not(:disabled) {
+        background: var(--brand-strong);
+      }
+      .btn.claimed {
+        margin-left: auto;
+        border-color: color-mix(in oklab, var(--ok) 45%, var(--border));
+        color: var(--ok);
+        background: color-mix(in oklab, var(--ok) 12%, var(--panel));
+      }
+      .empty {
+        padding: 28px 22px;
+        border: 1px dashed var(--border);
+        border-radius: 12px;
+        color: var(--muted);
+        background: color-mix(in oklab, var(--panel) 70%, transparent);
+      }
+      .empty strong {
+        display: block;
+        color: var(--text);
+        margin-bottom: 4px;
+      }
+      #notice {
+        min-height: 22px;
+        color: var(--muted);
+        font-size: 14px;
+      }
+      #notice.error {
+        color: var(--danger);
+      }
+      #notice.ok {
+        color: var(--ok);
+      }
+      footer {
+        color: var(--muted);
+        font-size: 12px;
+        text-align: center;
+        border-top: 1px solid var(--border);
+        padding-top: 18px;
+      }
+      footer a {
+        color: var(--text);
+      }
+      @media (max-width: 620px) {
+        main {
+          padding: 20px 14px 48px;
+        }
+        header {
+          flex-wrap: wrap;
+        }
+        header .app-link {
+          margin-left: 0;
+        }
+        .grid {
+          grid-template-columns: 1fr;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <header>
+        __INSTANCE_ICON__
+        <div class="titles">
+          <h1>Quests</h1>
+          <p>Free challenges run by __INSTANCE_NAME__. No ads and nothing to buy.</p>
+        </div>
+        <a class="app-link" href="/channels/@me">Open __INSTANCE_NAME__</a>
+      </header>
+
+      <section class="intro">
+        <h2>Do things here. Earn badges.</h2>
+        <p>
+          Start a quest, then send messages, add reactions or spend time in voice. When you reach the goal, claim the
+          quest's reward. A quest can give a free profile badge. Your progress only counts after you start the quest.
+        </p>
+      </section>
+
+      <div class="tabs" role="tablist" aria-label="Quests">
+        <button type="button" role="tab" id="tab-available" aria-controls="available" aria-selected="true">Available</button>
+        <button type="button" role="tab" id="tab-claimed" aria-controls="claimed" aria-selected="false">Claimed</button>
+      </div>
+
+      <div id="notice" role="status" aria-live="polite"></div>
+      <section id="available" class="grid" role="tabpanel" aria-labelledby="tab-available"></section>
+      <section id="claimed" class="grid" role="tabpanel" aria-labelledby="tab-claimed" hidden></section>
+      <section id="empty" class="empty" hidden>
+        <strong>No quests right now.</strong>
+        The people who run this instance have not started any quests. Check back later.
+      </section>
+      <section id="signed-out" class="empty" hidden>
+        <strong>Sign in to see your quests.</strong>
+        <a href="/login">Sign in</a> or <a href="/channels/@me">open the app</a> and come back to this page.
+      </section>
+
+      <footer>
+        Quests are free and run by this instance. <a href="/channels/@me">Back to the app</a>
+      </footer>
+    </main>
+
+    <script>
+      "use strict";
+
+      const $ = (id) => document.getElementById(id);
+      const readToken = () => {
+        try {
+          const raw = localStorage.getItem("token") || localStorage.getItem("admin_token");
+          if (!raw) return null;
+          return raw.startsWith('"') ? JSON.parse(raw) : raw;
+        } catch {
+          return null;
+        }
+      };
+
+      let token = readToken();
+      let available = [];
+      let claimed = [];
+
+      const request = async (path, options = {}) => {
+        const headers = { ...(options.headers || {}) };
+        if (token) headers.Authorization = token;
+        if (options.body) headers["Content-Type"] = "application/json";
+        const response = await fetch(`/api/v9${path}`, { ...options, headers });
+        const data = response.status === 204 ? null : await response.json().catch(() => null);
+        if (!response.ok) {
+          const error = new Error(data?.message || `Request failed (${response.status})`);
+          error.status = response.status;
+          throw error;
+        }
+        return data;
+      };
+
+      const notice = (message, kind = "") => {
+        const node = $("notice");
+        node.textContent = message || "";
+        node.className = kind;
+      };
+
+      const fmtDate = (value) =>
+        value ? new Date(value).toLocaleDateString(undefined, { dateStyle: "medium" }) : null;
+
+      const iconFor = (quest) => {
+        if (quest.reward?.icon_url) return quest.reward.icon_url;
+        return "/favicon.svg";
+      };
+
+      const setTab = (name) => {
+        const isAvailable = name === "available";
+        $("tab-available").setAttribute("aria-selected", String(isAvailable));
+        $("tab-claimed").setAttribute("aria-selected", String(!isAvailable));
+        $("available").hidden = !isAvailable;
+        $("claimed").hidden = isAvailable;
+      };
+
+      const card = (quest, isClaimed) => {
+        const article = document.createElement("article");
+        article.className = "quest";
+
+        const head = document.createElement("div");
+        head.className = "quest-head";
+        const icon = document.createElement("img");
+        icon.className = "quest-icon";
+        icon.src = iconFor(quest);
+        icon.alt = "";
+        const title = document.createElement("div");
+        title.className = "quest-title";
+        const h3 = document.createElement("h3");
+        h3.textContent = quest.name;
+        const task = document.createElement("p");
+        task.className = "task";
+        task.textContent = quest.task;
+        title.append(h3, task);
+        head.append(icon, title);
+
+        const description = document.createElement("p");
+        description.className = "quest-desc";
+        description.textContent = quest.description || "No description.";
+
+        const progress = document.createElement("div");
+        const label = document.createElement("div");
+        label.className = "progress-label";
+        const progressText = document.createElement("span");
+        progressText.textContent = `${quest.progress} / ${quest.target}`;
+        const state = document.createElement("span");
+        state.textContent = quest.completed ? "Complete" : quest.enrolled ? "In progress" : "Not started";
+        label.append(progressText, state);
+        const bar = document.createElement("div");
+        bar.className = "bar";
+        const fill = document.createElement("span");
+        fill.style.width = `${Math.min(100, Math.round((quest.progress / Math.max(1, quest.target)) * 100))}%`;
+        bar.append(fill);
+        progress.append(label, bar);
+
+        const reward = document.createElement("div");
+        reward.className = "reward";
+        if (quest.reward?.icon_url) {
+          const rewardIcon = document.createElement("img");
+          rewardIcon.src = quest.reward.icon_url;
+          rewardIcon.alt = "";
+          reward.append(rewardIcon);
+        }
+        const rewardText = document.createElement("span");
+        if (quest.reward) {
+          const muted = document.createElement("span");
+          muted.className = "label";
+          muted.textContent = isClaimed ? "Badge earned " : "Reward ";
+          const strong = document.createElement("strong");
+          strong.textContent = quest.reward.name;
+          rewardText.append(muted, strong);
+        } else {
+          rewardText.className = "label";
+          rewardText.textContent = "No reward";
+        }
+        reward.append(rewardText);
+
+        const foot = document.createElement("div");
+        foot.className = "quest-foot";
+        const ends = document.createElement("span");
+        ends.className = "ends";
+        const endDate = fmtDate(quest.ends_at);
+        ends.textContent = endDate ? `Ends ${endDate}` : "Open ended";
+        foot.append(ends);
+
+        if (isClaimed) {
+          const badge = document.createElement("span");
+          badge.className = "btn claimed";
+          badge.textContent = quest.reward ? "Claimed" : "Completed";
+          foot.append(badge);
+        } else if (quest.completed) {
+          const claim = document.createElement("button");
+          claim.type = "button";
+          claim.className = "btn primary";
+          claim.textContent = quest.reward ? "Claim reward" : "Finish quest";
+          claim.addEventListener("click", () => claimReward(quest, claim));
+          foot.append(claim);
+        } else if (!quest.enrolled) {
+          const start = document.createElement("button");
+          start.type = "button";
+          start.className = "btn primary";
+          start.textContent = "Start quest";
+          start.addEventListener("click", () => startQuest(quest, start));
+          foot.append(start);
+        } else {
+          const running = document.createElement("span");
+          running.className = "btn";
+          running.textContent = "In progress";
+          foot.append(running);
+        }
+
+        article.append(head, description, progress, reward, foot);
+        return article;
+      };
+
+      const render = () => {
+        $("available").replaceChildren();
+        $("claimed").replaceChildren();
+        if (!token) {
+          $("signed-out").hidden = false;
+          $("empty").hidden = true;
+          $("available").hidden = true;
+          $("claimed").hidden = true;
+          return;
+        }
+        $("signed-out").hidden = true;
+        $("empty").hidden = available.length > 0;
+        for (const quest of available) $("available").append(card(quest, false));
+        for (const quest of claimed) $("claimed").append(card(quest, true));
+        setTab($("tab-claimed").getAttribute("aria-selected") === "true" ? "claimed" : "available");
+        if (!claimed.length) {
+          const empty = document.createElement("div");
+          empty.className = "empty";
+          empty.innerHTML = "<strong>No claimed quests yet.</strong>Finish a quest and it appears here.";
+          $("claimed").append(empty);
+        }
+      };
+
+      const load = async () => {
+        if (!token) {
+          render();
+          return;
+        }
+        try {
+          const [current, done] = await Promise.all([
+            request("/quests/@me"),
+            request("/quests/@me/claimed"),
+          ]);
+          available = current?.quests || [];
+          claimed = done?.quests || [];
+          render();
+        } catch (error) {
+          if (error.status === 401) {
+            token = null;
+            render();
+            return;
+          }
+          notice(error.message || "Couldn't load quests.", "error");
+          throw error;
+        }
+      };
+
+      const startQuest = async (quest, button) => {
+        button.disabled = true;
+        try {
+          await request(`/quests/${encodeURIComponent(quest.id)}/enroll`, { method: "POST" });
+          notice(`You started "${quest.name}". Your progress now counts.`, "ok");
+          await load();
+        } catch (error) {
+          notice(error.message || "Couldn't start that quest.", "error");
+          button.disabled = false;
+        }
+      };
+
+      const claimReward = async (quest, button) => {
+        button.disabled = true;
+        try {
+          await request(`/quests/${encodeURIComponent(quest.id)}/claim-reward`, { method: "POST" });
+          notice(quest.reward ? "Reward claimed. The badge is on your profile." : "Quest completed.", "ok");
+          await load();
+        } catch (error) {
+          notice(error.message || "Couldn't claim that reward.", "error");
+          button.disabled = false;
+        }
+      };
+
+      $("tab-available").addEventListener("click", () => setTab("available"));
+      $("tab-claimed").addEventListener("click", () => setTab("claimed"));
+      load().catch(() => {});
+
+      setInterval(() => {
+        if (!document.hidden) load().catch(() => {});
+      }, 60_000);
+    </script>
+  </body>
+</html>

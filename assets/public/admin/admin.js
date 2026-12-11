@@ -665,6 +665,7 @@ const TABS = {
   settings: renderSettings,
   users: renderUsers,
   badges: renderBadges,
+  quests: renderQuests,
   experiments: renderExperiments,
   games: renderGames,
   store: renderStore,

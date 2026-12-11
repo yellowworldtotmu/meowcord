@@ -12,6 +12,12 @@ const patch = (plugin, route) => {
     return { find: canonicalize(block.match(/find: (\/[^\n]+\/),/)[1]), match: canonicalize(block.match(/match: (\/[^\n]+\/[gim]*),/)[1]) };
 };
 
+test("the Discovery Quests selector matches the client module", () => {
+    const source = fs.readFileSync("client/plugins/fosscordNoQuests/index.ts", "utf8");
+    assert.ok(source.includes('find: ".DISCOVERY_QUEST_TAB_CLICKED,{"'), "the Discovery selector must use the module string without an escaped quote");
+    assert.ok(!source.includes('find: ".DISCOVERY_QUEST_TAB_CLICKED,{\\"'), "the Discovery selector must not include a quote after the brace");
+});
+
 test("navigation policy selects the route table instead of the forwarding search method", () => {
     const forwarding = "queryInAppNavigations(e,t){return search.queryInAppNavigations({query:e,limit:t})}";
     const table =
@@ -23,7 +29,9 @@ test("navigation policy selects the route table instead of the forwarding search
     assert.equal(nitro.find.test(table), true);
     assert.equal(quests.find.test(table), true);
     const updated = table.replace(nitro.match, "$1null").replace(quests.match, "$1null");
-    for (const route of ["NITRO_HOME", "SHOP_ORBS_TAB", "QUEST_ORBS", "QUEST_HOME"]) assert.ok(updated.includes(`[routes.ids.${route}]:null`));
+    for (const route of ["NITRO_HOME", "SHOP_ORBS_TAB", "QUEST_ORBS"]) assert.ok(updated.includes(`[routes.ids.${route}]:null`));
+    assert.ok(updated.includes("[routes.ids.QUEST_HOME]:[intl.intl.string(intl.t.Quests)]"));
+    assert.equal(updated.includes("[routes.ids.QUEST_HOME]:null"), false);
     assert.ok(updated.includes("[routes.ids.SHOP]:[intl.intl.string(intl.t.FreeShop)]"));
     assert.ok(updated.includes("[routes.ids.APPS_HOME]:[intl.intl.string(intl.t.Apps)]"));
 });

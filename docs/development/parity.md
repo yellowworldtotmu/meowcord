@@ -7,7 +7,7 @@ Each feature has one of four marks:
 - **working**: checked against a running instance, either with exact API requests or by driving the real client in Brave.
 - **partial**: the core works, and the note says what is missing.
 - **not started**: the client has the feature and nothing on the server answers it.
-- **excluded**: left out on purpose by owner policy (no Quests, ads, promotions, upsells or paid tiers; all feature entitlements and boost level 3 are free for everyone).
+- **excluded**: left out on purpose by owner policy (no sponsored Quests, Orbs, ads, promotions, upsells or paid tiers; all feature entitlements and boost level 3 are free for everyone). Free local Quests are allowed and listed below.
 
 `scripts/dev/parity-probe.mjs` repeats the API side of these checks. Run it against a seeded dev server with `PORT=<port> bun scripts/dev/parity-probe.mjs`, or pass a word to run only the checks whose name contains it. The GitHub connection check is skipped when no provider is configured.
 
@@ -235,7 +235,8 @@ The injected client is Equicord at the commit pinned in `client/vencord.json`, w
 | ------------------------------------------------ | -------- | ------------------------------------------ |
 | Nitro purchase, trials, gifting, referral offers | excluded | Features are free; no subscription badges. `/users/@me/program-rewards` answers an empty list on every start. |
 | Server boost purchase                            | excluded | Every server is level 3.                   |
-| Quests and Orbs                                  | excluded |                                            |
+| Free instance Quests                             | partial  | Operators create free quests on the dashboard's Quests page. Members start a quest, then send messages, add reactions or spend voice minutes. A completed quest can give a profile badge. The member page, admin page and API are checked on a local instance; the client Quests tab still needs `bun run check:client` against the pinned client. See [quests.md](../features/quests.md). |
+| Sponsored Discord Quests, Orbs                   | excluded | The `FosscordQuests` plugin removes both from the client. The Quests tab shows this instance's free page instead. |
 | Ads, sponsored content, ads personalization      | excluded |                                            |
 | Download-the-app prompts                         | excluded |                                            |
 | Shop prices                                      | excluded | Every Shop item is free.                   |

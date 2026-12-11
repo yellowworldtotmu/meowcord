@@ -1,3 +1,4 @@
+import { syncVoiceProgress } from "@spacebar/api/util/utility/quests";
 import { Channel, Guild, Member, Recipient, Relationship, User, VoiceChannels, VoiceState } from "@spacebar/database";
 import { Payload, WebSocket, genVoiceToken } from "@spacebar/gateway";
 import { Config, emitEvent, FederatedVoice, getPermission, requiredAction, VoiceServerUpdateEvent, VoiceStateRequest, VoiceStateUpdateEvent } from "@spacebar/util";
@@ -73,6 +74,7 @@ export async function applyVoiceStateUpdate(user_id: string, session_id: string,
           })
         : null;
     const channelChanged = previous.channel_id !== (channelId ?? null) || (voiceState?.session_id !== session_id && !!channelId);
+    if (channelChanged && previous.channel_id) await syncVoiceProgress(user_id).catch((error) => console.error("[Quests] voice progress failed", error));
 
     if (previous.guild_id && previous.channel_id && channelChanged && voiceState && (!channelId || previous.guild_id !== channel?.guild_id)) {
         const previousMember = await Member.findOne({

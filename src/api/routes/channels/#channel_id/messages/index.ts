@@ -32,6 +32,7 @@ import { Request, Response, Router } from "express";
 import { HTTPError } from "lambert-server/HTTPError";
 import multer from "multer";
 import { boundedMemoryStorage, MAX_UPLOAD_REQUEST_BYTES } from "@spacebar/api/util/utility/boundedUpload";
+import { recordQuestProgress } from "@spacebar/api/util/utility/quests";
 import { FindManyOptions, FindOperator, In, LessThan, MoreThan, MoreThanOrEqual } from "typeorm";
 import {
     AcknowledgeDeleteSchema,
@@ -431,6 +432,7 @@ router.post(
             attachmentHashes: attachmentFacts.map((fact) => fact.hash),
             authorship: relayedAuthorship(req),
         });
+        if (!req.user_bot && !req.user?.system) void recordQuestProgress(req.user_id, "MESSAGE", 1).catch((error) => console.error("[Quests] message progress failed", error));
         if (dmViaGuilds.length) {
             const recipient = channel.recipients?.find((r) => r.user_id !== req.user_id)?.user_id;
             if (recipient) recordGuildMemberDm(dmViaGuilds, req.user_id, recipient).catch((e) => console.error("[Safety] dm raid check failed", e));

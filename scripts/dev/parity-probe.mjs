@@ -1409,9 +1409,9 @@ await check("misc", "apex experiments", async () => {
         note: JSON.stringify(r.body).slice(0, 150),
     };
 });
-await check("misc", "quests disabled", async () => {
+await check("misc", "quests endpoint", async () => {
     const r = await call("GET", "/quests/@me", A);
-    return { ok: r.status === 200 && (r.body?.quests?.length ?? 0) === 0, note: `${r.status}` };
+    return { ok: r.status === 200 && Array.isArray(r.body?.quests), note: `${r.status}` };
 });
 await check("misc", "billing subscriptions empty", async () => st(await call("GET", "/users/@me/billing/subscriptions", A), 200));
 await check("misc", "paid program and role subscription lookups answer empty", async () => {

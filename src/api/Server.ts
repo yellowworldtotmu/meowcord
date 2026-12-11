@@ -40,6 +40,7 @@ import {
 } from "./util";
 import { route } from "@spacebar/api/middlewares";
 import { startAnnouncementDeliveryWorker } from "./util/utility/announcementDelivery";
+import { startQuestVoiceTicker } from "./util/utility/quests";
 import { startFederation } from "./util/utility/federation";
 import { startDiscoveryIndexer } from "./util/handlers/Discovery";
 import { startScamListRefresh } from "./util/utility/scamGuard";
@@ -166,6 +167,7 @@ export class SpacebarServer extends Server {
         await super.start();
         startThreadArchiver();
         startScheduledMessageSender();
+        startQuestVoiceTicker();
         startMessagePurger();
         startAttachmentFileSweeper();
         startImageFileSweeper();

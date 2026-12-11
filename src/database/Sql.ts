@@ -20,6 +20,8 @@ export const sqlArrayIncludes = (value: string, array: string) =>
     isSqlite() ? `CAST(${value} AS text) IN (SELECT CAST(value AS text) FROM json_each(${array}))` : `${value} = ANY(${array})`;
 export const sqlArrayRemove = (array: string, value: string) =>
     isSqlite() ? `(SELECT json_group_array(value) FROM json_each(${array}) WHERE CAST(value AS text) IS DISTINCT FROM CAST(${value} AS text))` : `array_remove(${array}, ${value})`;
+export const sqlArrayAppend = (array: string, value: string) =>
+    isSqlite() ? `json_insert(COALESCE(${array}, '[]'), '$[#]', ${value})` : `array_append(COALESCE(${array}, '{}'), ${value})`;
 export const sqlLike = (value: string, pattern: string) => (isSqlite() ? `${value} LIKE ${pattern} ESCAPE '\\'` : `${value} ILIKE ${pattern}`);
 export const sqlArrayLength = (value: string) => `${isSqlite() ? "json_array_length" : "jsonb_array_length"}(${value})`;
 export async function lockTransaction(manager: EntityManager, key: string) {

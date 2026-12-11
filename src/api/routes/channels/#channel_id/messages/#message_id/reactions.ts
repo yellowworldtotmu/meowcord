@@ -16,6 +16,7 @@ import {
 } from "@spacebar/util";
 import { PartialEmoji, PublicMemberProjection, PublicUserProjection, Reaction } from "@spacebar/schemas";
 import { parseReactionEmoji as getEmoji } from "@spacebar/api/util/utility/reactionEmoji";
+import { recordQuestProgress } from "@spacebar/api/util/utility/quests";
 
 const router = Router({ mergeParams: true });
 const getType = (value: unknown, burst?: unknown): ReactionType => (Number(value) === ReactionType.burst || burst === "true" ? ReactionType.burst : ReactionType.normal);
@@ -231,6 +232,7 @@ router.put(
             return { reaction, author_id: message.author_id };
         });
         if (!added) return res.sendStatus(204);
+        if (!req.user_bot) void recordQuestProgress(req.user_id, "REACTION", 1).catch((error) => console.error("[Quests] reaction progress failed", error));
         const { reaction } = added;
 
         const member = channel.guild_id

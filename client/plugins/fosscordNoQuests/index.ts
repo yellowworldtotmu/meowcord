@@ -1,29 +1,36 @@
+import { React } from "@webpack/common";
+
 import definePlugin from "@utils/types";
 
-import { FosscordAuthor, hideNotices, redirectHome } from "../fosscordCore/shared";
+import { FosscordAuthor, hideNotices } from "../fosscordCore/shared";
+
+const renderQuests = () =>
+    React.createElement("iframe", {
+        src: "/quests",
+        title: "Quests",
+        style: {
+            border: 0,
+            display: "block",
+            width: "100%",
+            height: "100vh",
+        },
+    });
 
 export default definePlugin({
-    name: "FosscordNoQuests",
-    description: "Removes Quests, Orbs and sponsored content from the client.",
+    name: "FosscordQuests",
+    description: "Shows this instance's free Quests and removes Orbs and sponsored content from the client.",
     authors: [FosscordAuthor],
     required: true,
 
-    redirectHome,
+    renderQuests,
 
     patches: [
         hideNotices(["QUEST_APP_UPSELL", "QUESTS_PROGRESS_INTERRUPTION"]),
         {
-            find: '"nitro-tab-group"',
-            replacement: {
-                match: /\(0,\i\.jsx\)\(\i,\{selected:\i\.startsWith\(\i\.\i\.QUEST_HOME\)\},"quests"\)/,
-                replace: "null",
-            },
-        },
-        {
             find: "QUEST_HOME_DEPRECATED,render:",
             replacement: {
                 match: /(path:\i\.\i\.QUEST_HOME,render:)\i/,
-                replace: "$1$self.redirectHome",
+                replace: "$1$self.renderQuests",
             },
         },
         {
@@ -43,7 +50,7 @@ export default definePlugin({
         {
             find: /\[\i\.\i\.SHOP_ORBS_TAB\]:\[/,
             replacement: {
-                match: /(\[\i\.\i\.(?:SHOP_ORBS_TAB|QUEST_ORBS|QUEST_HOME)\]:)\[(?:\i\.intl\.string\(\i\.t(?:\.[\w$]+|\["[^"]+"\])\),?)+\]/g,
+                match: /(\[\i\.\i\.(?:SHOP_ORBS_TAB|QUEST_ORBS)\]:)\[(?:\i\.intl\.string\(\i\.t(?:\.[\w$]+|\["[^"]+"\])\),?)+]/g,
                 replace: "$1null",
             },
         },

@@ -70,3 +70,4 @@ export * from "./utility/ipAccountCaps";
 export * from "./utility/automodReports";
 export * from "./utility/automodPolicy";
 export * from "./utility/friendInvites";
+export * from "./utility/quests";
