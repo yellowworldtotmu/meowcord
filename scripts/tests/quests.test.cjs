@@ -4,6 +4,7 @@ const assert = require("node:assert/strict");
 const database = process.env.DATABASE;
 process.env.DATABASE ??= "postgres://localhost/fosscord_quests_unused";
 const quests = require("../../dist/api/util/utility/quests");
+const { QuestProgress } = require("../../dist/database/entities/Quest");
 if (database === undefined) delete process.env.DATABASE;
 
 const quest = (overrides = {}) => ({
@@ -101,4 +102,40 @@ test("the quest task list and limits stay explicit", () => {
     assert.deepEqual(quests.QUEST_TASK_TYPES, ["MESSAGE", "REACTION", "VOICE_MINUTE"]);
     assert.equal(quests.QUEST_LIMITS.target, 1_000_000);
     assert.equal(quests.QUEST_LIMITS.quests, 100);
+});
+
+test("changing a quest's task clears completion so its old reward cannot be claimed", async () => {
+    const previousCount = QuestProgress.count;
+    const previousRepository = QuestProgress.getRepository;
+    const updates = [];
+    QuestProgress.count = async () => 0;
+    QuestProgress.getRepository = () => ({
+        manager: {
+            transaction: async (run) =>
+                run({
+                    save: async () => {},
+                    find: async () => [{ quest_id: "1", user_id: "2", progress: 10, completed_at: new Date(), claimed_at: null, voice_synced_at: new Date() }],
+                    update: async (_table, _where, patch) => updates.push(patch),
+                }),
+        },
+    });
+
+    try {
+        const existing = quest({ id: "1", task_type: "MESSAGE", target: 10 });
+        existing.save = async () => {};
+        await quests.updateQuest(existing, {
+            name: "Test quest",
+            description: "Do the thing.",
+            task_type: "REACTION",
+            target: 10,
+        });
+    } finally {
+        QuestProgress.count = previousCount;
+        QuestProgress.getRepository = previousRepository;
+    }
+
+    assert.equal(updates.length, 1);
+    assert.equal(updates[0].progress, 0);
+    assert.equal(updates[0].completed_at, null);
+    assert.equal(updates[0].voice_synced_at, null);
 });

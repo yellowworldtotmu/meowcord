@@ -376,13 +376,13 @@ export async function updateQuest(quest: Quest, body: QuestInput) {
             const rows = await manager.find(QuestProgress, { where: { quest_id: quest.id, claimed_at: IsNull() } });
             for (const row of rows) {
                 const progress = taskChanged ? 0 : row.progress;
-                const completed_at = targetChanged ? (progress >= input.target ? (row.completed_at ?? now) : null) : row.completed_at;
+                const completed_at = taskChanged ? null : targetChanged ? (progress >= input.target ? (row.completed_at ?? now) : null) : row.completed_at;
                 await manager.update(
                     QuestProgress,
                     { quest_id: row.quest_id, user_id: row.user_id },
                     {
                         ...(taskChanged ? { progress: 0, voice_synced_at: null } : {}),
-                        ...(targetChanged ? { completed_at } : {}),
+                        ...(taskChanged || targetChanged ? { completed_at } : {}),
                         updated_at: now,
                     },
                 );
